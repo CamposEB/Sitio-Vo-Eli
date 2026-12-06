@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sítio Vô Eli e Vovó Niltinha | Aluguel de sítio em Areia Branca, Macaé – RJ</title>
 <meta name="description" content="Aluguel do sítio completo em Areia Branca, Macaé – RJ: piscinas, lago natural, churrasqueira, campo de futebol, sinuca e 5 quartos com ar-condicionado. Ideal para até 15 pessoas. Peça valores e datas pelo WhatsApp.">
-<link rel="canonical" href="https://camposeb.github.io/Sitio-Vo-Eli/">
+<link rel="canonical" href="https://sitio-vo-eli.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Sítio Vô Eli e Vovó Niltinha">
 <meta property="og:description" content="O sítio inteiro para o seu grupo, em Areia Branca, Macaé – RJ. Piscinas, lago natural, churrasqueira e 5 quartos com ar-condicionado.">
-<meta property="og:url" content="https://camposeb.github.io/Sitio-Vo-Eli/">
-<meta property="og:image" content="https://camposeb.github.io/Sitio-Vo-Eli/assets/og-image.webp">
+<meta property="og:url" content="https://sitio-vo-eli.pages.dev/">
+<meta property="og:image" content="https://sitio-vo-eli.pages.dev/assets/og-image.webp">
 <meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,8 +24,9 @@
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="calendario.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sítio Vô Eli e Vovó Niltinha","description":"Aluguel do sítio completo em Areia Branca, Macaé – RJ, com piscinas, lago natural, churrasqueira, campo de futebol e 5 quartos com ar-condicionado.","url":"https://camposeb.github.io/Sitio-Vo-Eli/","image":"https://camposeb.github.io/Sitio-Vo-Eli/assets/og-image.webp","sameAs":["https://www.instagram.com/sitiovoelievoniltinha"],"address":{"@type":"PostalAddress","addressLocality":"Macaé","addressRegion":"RJ","addressCountry":"BR","streetAddress":"Areia Branca"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscinas","value":true},{"@type":"LocationFeatureSpecification","name":"Lago natural","value":true},{"@type":"LocationFeatureSpecification","name":"Churrasqueira","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true}]}
+{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sítio Vô Eli e Vovó Niltinha","description":"Aluguel do sítio completo em Areia Branca, Macaé – RJ, com piscinas, lago natural, churrasqueira, campo de futebol e 5 quartos com ar-condicionado.","url":"https://sitio-vo-eli.pages.dev/","image":"https://sitio-vo-eli.pages.dev/assets/og-image.webp","sameAs":["https://www.instagram.com/sitiovoelievoniltinha"],"address":{"@type":"PostalAddress","addressLocality":"Macaé","addressRegion":"RJ","addressCountry":"BR","streetAddress":"Areia Branca"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscinas","value":true},{"@type":"LocationFeatureSpecification","name":"Lago natural","value":true},{"@type":"LocationFeatureSpecification","name":"Churrasqueira","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true}]}
 </script>
 </head>
 <body>
@@ -44,7 +45,7 @@
 
 <header class="nav" id="nav">
   <a class="brand" href="#topo"><img src="assets/logo.webp" alt="Logo do Sítio Vô Eli e Vovó Niltinha" width="62" height="62"><span>Vô Eli &amp; Vovó Niltinha</span></a>
-  <nav id="menu" aria-label="Menu principal"><a href="#sitio">O sítio</a><a href="#estrutura">Estrutura</a><a href="#acomodacoes">Quartos</a><a href="#galeria">Fotos</a><a href="#valores">Valores</a><a href="#localizacao">Como chegar</a></nav>
+  <nav id="menu" aria-label="Menu principal"><a href="#sitio">O sítio</a><a href="#estrutura">Estrutura</a><a href="#acomodacoes">Quartos</a><a href="#galeria">Fotos</a><a href="#disponibilidade">Datas</a><a href="#valores">Valores</a><a href="#localizacao">Como chegar</a></nav>
   <a class="btn btn-accent nav-cta" href="#contato">Solicitar orçamento</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </header>
@@ -149,6 +150,14 @@
     <img src="assets/sinuca.webp" alt="Mesa de sinuca na área coberta" loading="lazy" decoding="async">
     <img src="assets/area-coberta.webp" alt="Área coberta com mesa grande e cozinha ao fundo" loading="lazy" decoding="async">
   </div>
+</section>
+
+<section class="sec" id="disponibilidade">
+  <h2 class="center">Datas disponíveis</h2>
+  <p class="sub-cal">Confira os dias livres e toque na data desejada. Pacote de sexta a domingo.</p>
+  <div class="cal" id="cal" aria-live="polite"></div>
+  <ul class="cal-leg"><li><i class="l-livre"></i>Disponível</li><li><i class="l-ocup"></i>Ocupado</li><li><i class="l-pass"></i>Passado</li></ul>
+  <p class="cal-sel" id="cal-sel" hidden></p>
 </section>
 
 <section class="sec dark" id="valores">
@@ -269,5 +278,6 @@
 </dialog>
 
 <script src="script.js" defer></script>
+<script src="calendario.js" defer></script>
 </body>
 </html>

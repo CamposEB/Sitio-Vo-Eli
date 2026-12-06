@@ -1,0 +1,8 @@
+name = "sitio-vo-eli"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sitio-vo-eli"
+database_id = "e9d408f3-b8a1-41d3-8410-589dd51be362"

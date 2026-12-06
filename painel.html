@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#12301c">
+<title>Painel | Sítio Vô Eli e Vovó Niltinha</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="login" class="entrada" hidden>
+  <form id="f-login" class="caixa">
+    <img src="/assets/logo.webp" alt="" width="88" height="88">
+    <h1>Painel do Sítio</h1>
+    <p class="sub">Vô Eli &amp; Vovó Niltinha</p>
+    <label for="usuario">Usuário</label>
+    <input id="usuario" autocomplete="username" autocapitalize="none" required>
+    <label for="senha">Senha</label>
+    <div class="senha"><input id="senha" type="password" autocomplete="current-password" required><button type="button" id="ver" aria-label="Mostrar senha">Mostrar</button></div>
+    <p class="erro" id="erro-login" role="alert"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+</section>
+
+<div id="painel" hidden>
+  <header class="topo">
+    <div class="marca"><img src="/assets/logo.webp" alt="" width="40" height="40"><div><strong>Painel do Sítio</strong><small>Datas e reservas</small></div></div>
+    <div class="acoes-topo"><a href="/" target="_blank" rel="noopener">Ver site</a><button type="button" id="sair">Sair</button></div>
+  </header>
+  <main>
+    <div class="resumo">
+      <div><b id="n-ocup">0</b><span>dias ocupados</span></div>
+      <div><b id="n-livre">0</b><span>dias livres</span></div>
+      <div><b id="n-fds">0</b><span>fins de semana livres</span></div>
+    </div>
+
+    <div class="card">
+      <div class="mes">
+        <button type="button" id="ant" aria-label="Mês anterior">‹</button>
+        <div><strong id="titulo"></strong><button type="button" id="hoje-btn" class="mini">Ir para hoje</button></div>
+        <button type="button" id="prox" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="sem"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+      <div class="dias" id="dias"></div>
+      <ul class="leg"><li><i class="l-livre"></i>Livre</li><li><i class="l-ocup"></i>Ocupado</li><li><i class="l-sel"></i>Selecionado</li></ul>
+      <p class="dica">Toque em um dia para começar e em outro para marcar o período. Uma sexta-feira seleciona o fim de semana todo.</p>
+    </div>
+
+    <div class="card">
+      <h2>Reservas do mês</h2>
+      <ul id="lista"></ul>
+    </div>
+  </main>
+
+  <div class="barra" id="barra" hidden>
+    <div class="barra-in">
+      <p id="barra-txt"></p>
+      <input id="nota" type="text" maxlength="60" placeholder="Observação (só você vê). Ex.: Maria, aniversário">
+      <div class="barra-bt">
+        <button type="button" class="btn" id="ocupar">Marcar ocupado</button>
+        <button type="button" class="btn sec" id="liberar">Liberar</button>
+        <button type="button" class="btn ghost" id="cancelar">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
