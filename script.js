@@ -229,6 +229,7 @@ form.addEventListener('submit', (e) => {
     'Data desejada (entrada): ' + v('data').split('-').reverse().join('/'),
     'Nº de pessoas: ' + v('pessoas')
   ];
+  if (v('saida')) linhas.push('Data de saída: ' + v('saida').split('-').reverse().join('/'));
   if (v('obs')) linhas.push('Observações: ' + v('obs'));
   window.open(waUrl(linhas.join('\n')), '_blank', 'noopener');
 });
