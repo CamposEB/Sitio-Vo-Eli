@@ -6,66 +6,216 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#12301c">
 <title>Painel | Sítio Vô Eli e Vovó Niltinha</title>
+<link rel="icon" href="/assets/logo.webp" type="image/webp">
 <link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="painel-lateral.css">
 </head>
 <body>
+
 <section id="login" class="entrada" hidden>
   <form id="f-login" class="caixa">
     <img src="/assets/logo.webp" alt="" width="88" height="88">
     <h1>Painel do Sítio</h1>
     <p class="sub">Vô Eli &amp; Vovó Niltinha</p>
     <label for="usuario">Usuário</label>
-    <input id="usuario" autocomplete="username" autocapitalize="none" required>
+    <input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     <label for="senha">Senha</label>
     <div class="senha"><input id="senha" type="password" autocomplete="current-password" required><button type="button" id="ver" aria-label="Mostrar senha">Mostrar</button></div>
     <p class="erro" id="erro-login" role="alert"></p>
-    <button class="btn" type="submit">Entrar</button>
+    <button class="btn bloco" type="submit" id="entrar">Entrar</button>
   </form>
 </section>
 
 <div id="painel" hidden>
-  <header class="topo">
-    <div class="marca"><img src="/assets/logo.webp" alt="" width="40" height="40"><div><strong>Painel do Sítio</strong><small>Datas e reservas</small></div></div>
-    <div class="acoes-topo"><a href="/" target="_blank" rel="noopener">Ver site</a><button type="button" id="sair">Sair</button></div>
-  </header>
-  <main>
-    <div class="resumo">
-      <div><b id="n-ocup">0</b><span>dias ocupados</span></div>
-      <div><b id="n-livre">0</b><span>dias livres</span></div>
-      <div><b id="n-fds">0</b><span>fins de semana livres</span></div>
+  <aside class="lateral" id="lateral">
+    <div class="lat-marca"><img src="/assets/logo.webp" alt="" width="44" height="44"><div><strong>Painel do Sítio</strong><small>Vô Eli &amp; Vovó Niltinha</small></div></div>
+    <nav class="menu" aria-label="Seções do painel">
+      <a href="#calendario" data-v="calendario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Calendário</a>
+      <a href="#reservas" data-v="reservas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Reservas e finanças</a>
+      <a href="#precos" data-v="precos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Preços</a>
+      <a href="#fotos" data-v="fotos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Fotos do site</a>
+      <a href="#acessos" data-v="acessos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3"/></svg>Acessos</a>
+      <a href="#historico" data-v="historico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Histórico</a>
+    </nav>
+    <div class="lat-rodape">
+      <p class="lat-user"><span>Conectado como</span><b id="usuario-atual"></b></p>
+      <a href="/" target="_blank" rel="noopener">Ver o site</a>
+      <button type="button" id="trocar-senha">Alterar senha</button>
+      <button type="button" id="sair">Sair</button>
     </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
 
-    <div class="card">
-      <div class="mes">
-        <button type="button" id="ant" aria-label="Mês anterior">‹</button>
-        <div><strong id="titulo"></strong><button type="button" id="hoje-btn" class="mini">Ir para hoje</button></div>
-        <button type="button" id="prox" aria-label="Próximo mês">›</button>
+  <div class="conteudo">
+    <header class="topo-m">
+      <button type="button" id="menu-btn" aria-label="Abrir menu" aria-controls="lateral" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <h1 id="titulo-view">Calendário</h1>
+      <span class="data-hoje" id="data-hoje"></span>
+    </header>
+
+    <main>
+      <div class="resumo" id="resumo-cal">
+        <div class="kpi ocupado"><b id="n-ocup">0</b><span>dias ocupados</span></div>
+        <div class="kpi"><b id="n-livre">0</b><span>dias livres</span></div>
+        <div class="kpi"><b id="n-fds">0</b><span>fins de semana livres</span></div>
       </div>
-      <div class="sem"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
-      <div class="dias" id="dias"></div>
-      <ul class="leg"><li><i class="l-livre"></i>Livre</li><li><i class="l-ocup"></i>Ocupado</li><li><i class="l-sel"></i>Selecionado</li></ul>
-      <p class="dica">Toque em um dia para começar e em outro para marcar o período. Uma sexta-feira seleciona o fim de semana todo.</p>
-    </div>
 
-    <div class="card">
-      <h2>Reservas do mês</h2>
-      <ul id="lista"></ul>
+      <section class="card" id="calendario">
+        <div class="mes">
+          <button type="button" id="ant" aria-label="Mês anterior">‹</button>
+          <div><strong id="titulo"></strong><button type="button" id="hoje-btn" class="mini">Ir para hoje</button></div>
+          <button type="button" id="prox" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="sem" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+        <div class="dias" id="dias"></div>
+        <ul class="leg"><li><i class="l-livre"></i>Livre</li><li><i class="l-fds"></i>Fim de semana</li><li><i class="l-ocup"></i>Ocupado</li><li><i class="l-sel"></i>Selecionado</li></ul>
+        <p class="dica">Toque em um dia para começar e em outro para marcar o período. Tocar numa sexta-feira seleciona o fim de semana inteiro.</p>
+      </section>
+
+      <section class="card" id="reservas">
+        <div class="sec-head">
+          <div><h2>Reservas</h2><p class="dica">Pré-reservas expiram automaticamente após 48 horas.</p></div>
+          <div class="acoes">
+            <a class="btn sec peq" href="/api/admin/reservas?export=csv" id="exportar">Exportar CSV</a>
+            <button type="button" class="btn" id="nova-reserva">+ Nova reserva</button>
+          </div>
+        </div>
+        <div class="mes mes-compacto">
+          <button type="button" id="res-ant" aria-label="Mês anterior">‹</button>
+          <strong id="res-mes-titulo"></strong>
+          <button type="button" id="res-prox" aria-label="Próximo mês">›</button>
+        </div>
+        <div class="resumo financeiro">
+          <div class="kpi"><b id="mes-receita">R$ 0</b><span>Receita confirmada no mês</span></div>
+          <div class="kpi"><b id="mes-recebido">R$ 0</b><span>Recebido no mês</span></div>
+          <div class="kpi"><b id="mes-a-receber">R$ 0</b><span>A receber no mês</span></div>
+          <div class="kpi"><b id="ano-receita">R$ 0</b><span>Receita confirmada no ano</span></div>
+          <div class="kpi"><b id="ano-media">R$ 0</b><span>Média por fim de semana no ano</span></div>
+        </div>
+        <div id="alertas-pagamento" class="alertas" aria-live="polite" hidden></div>
+        <div id="filtros-reservas" class="filtros" role="group" aria-label="Filtrar reservas"></div>
+        <ul id="lista" class="reservas-lista"></ul>
+      </section>
+
+      <section class="card" id="precos">
+        <div class="sec-head">
+          <div><h2>Preços públicos</h2><p class="dica">Os valores abaixo aparecem na página principal. Preencha as datas para criar um preço especial por período.</p></div>
+          <button type="button" class="btn sec" id="novo-preco">+ Adicionar preço</button>
+        </div>
+        <div id="lista-precos" class="lista-precos"></div>
+        <p id="precos-vazio" class="vazio-msg" hidden>Nenhum preço cadastrado. Toque em “Adicionar preço” para começar.</p>
+        <div class="rodape-form"><button type="button" class="btn" id="salvar-precos">Salvar preços</button><span class="dica">As alterações só valem depois de salvar.</span></div>
+      </section>
+
+      <section class="card" id="fotos">
+        <div class="sec-head"><div><h2>Fotos do site</h2><p class="dica">Escolha uma foto para ver como ela aparece hoje e trocar por outra. A foto anterior fica guardada no histórico e pode ser restaurada.</p></div></div>
+        <ul id="grade-fotos" class="grade-fotos"></ul>
+      </section>
+
+      <section class="card" id="acessos">
+        <h2>Acessos do painel</h2>
+        <p class="dica">Yago pode criar e remover usuários. O segundo acesso pode ser cadastrado como <b>campos</b>, com uma senha definida aqui.</p>
+        <form id="f-usuario" class="usuario-form">
+          <label for="novo-usuario">Usuário</label><input id="novo-usuario" value="campos" minlength="3" maxlength="30" autocapitalize="none" required>
+          <label for="nova-senha-usuario">Senha inicial (mínimo 8 caracteres)</label><input id="nova-senha-usuario" type="password" minlength="8" autocomplete="new-password" required>
+          <button type="submit" class="btn">Criar acesso</button>
+        </form>
+        <ul id="lista-usuarios" class="lista-usuarios"></ul>
+      </section>
+
+      <section class="card" id="historico">
+        <div class="sec-head"><div><h2>Histórico de alterações</h2><p class="dica">Últimas 100 alterações. As compatíveis podem ser desfeitas.</p></div><button type="button" class="btn sec peq" id="atualizar-historico">Atualizar</button></div>
+        <ul id="lista-historico" class="lista-historico"></ul>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="foto-dialog">
+    <form id="f-foto" class="dialog-form">
+      <h2 id="foto-titulo">Trocar foto</h2>
+      <p class="dica" id="foto-onde"></p>
+      <div class="comparar">
+        <figure>
+          <div class="moldura" id="moldura-atual"></div>
+          <figcaption>Foto atual no site</figcaption>
+        </figure>
+        <figure>
+          <label class="moldura drop" id="foto-drop" for="foto-arquivo">
+            <span id="moldura-nova"></span>
+          </label>
+          <figcaption id="foto-legenda">Nova foto</figcaption>
+        </figure>
+      </div>
+      <input id="foto-arquivo" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="foto-info" id="foto-info"></p>
+      <p class="foto-aviso" id="foto-aviso" hidden></p>
+      <p class="erro" id="erro-foto" role="alert"></p>
+      <div class="botoes-dialog">
+        <button type="button" class="btn sec" id="foto-cancelar">Fechar</button>
+        <button type="submit" class="btn" id="foto-enviar" disabled>Publicar no site</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reserva-dialog">
+    <form id="f-reserva" class="dialog-form">
+      <h2 id="titulo-reserva">Nova reserva</h2>
+      <input id="reserva-id" type="hidden">
+      <label for="res-nome">Nome do cliente</label><input id="res-nome" maxlength="100" required>
+      <label for="res-whatsapp">WhatsApp com DDD</label><input id="res-whatsapp" inputmode="tel" placeholder="22999999999" required>
+      <div class="duo"><div><label for="res-pessoas">Nº de pessoas</label><input id="res-pessoas" type="number" min="1" max="60" required></div><div><label for="res-ocasiao">Ocasião</label><input id="res-ocasiao" maxlength="160"></div></div>
+      <div class="duo"><div><label for="res-inicio">Entrada</label><input id="res-inicio" type="date" required></div><div><label for="res-fim">Saída</label><input id="res-fim" type="date" required></div></div>
+      <div class="duo"><div><label for="res-valor">Valor combinado (R$)</label><input id="res-valor" type="number" min="0" step="0.01" required></div><div><label for="res-pagamento">Forma de pagamento</label><select id="res-pagamento"><option>Pix</option><option>Cartão</option><option>Dinheiro</option><option>Pix e cartão</option><option>Outro</option></select></div></div>
+      <div class="duo"><div><label for="res-entrada">Entrada prevista (R$)</label><input id="res-entrada" type="number" min="0" step="0.01" value="1050" required></div><div><label for="res-pago">Total já pago (R$)</label><input id="res-pago" type="number" min="0" step="0.01" value="0" required></div></div>
+      <div class="duo"><div><label for="res-vencimento">Vencimento do saldo</label><input id="res-vencimento" type="date" required></div><div><label for="res-status">Status</label><select id="res-status"><option value="pre-reserva">Pré-reserva (48h)</option><option value="confirmada">Confirmada</option><option value="cancelada">Cancelada</option></select></div></div>
+      <p class="erro" id="erro-reserva" role="alert"></p>
+      <div class="botoes-dialog"><button type="button" class="btn sec" id="res-cancelar">Fechar</button><button type="submit" class="btn" id="res-salvar">Salvar reserva</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="senha-dialog">
+    <form id="f-senha" class="dialog-form">
+      <h2>Alterar senha</h2>
+      <label for="senha-atual">Senha atual</label>
+      <input id="senha-atual" type="password" autocomplete="current-password" required>
+      <label for="senha-nova">Nova senha (mínimo 8 caracteres)</label>
+      <input id="senha-nova" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="senha-confirma">Confirmar nova senha</label>
+      <input id="senha-confirma" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="erro" id="erro-senha" role="alert"></p>
+      <div class="botoes-dialog">
+        <button type="button" class="btn sec" id="senha-cancelar">Cancelar</button>
+        <button type="submit" class="btn">Salvar senha</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirma-dialog">
+    <div class="dialog-form">
+      <h2 id="confirma-titulo"></h2>
+      <p id="confirma-texto" class="dica"></p>
+      <div class="botoes-dialog">
+        <button type="button" class="btn sec" id="confirma-cancelar">Cancelar</button>
+        <button type="button" class="btn" id="confirma-ok">Confirmar</button>
+      </div>
     </div>
-  </main>
+  </dialog>
 
   <div class="barra" id="barra" hidden>
     <div class="barra-in">
       <p id="barra-txt"></p>
+      <label class="sr-only" for="nota">Observação</label>
       <input id="nota" type="text" maxlength="60" placeholder="Observação (só você vê). Ex.: Maria, aniversário">
       <div class="barra-bt">
         <button type="button" class="btn" id="ocupar">Marcar ocupado</button>
         <button type="button" class="btn sec" id="liberar">Liberar</button>
-        <button type="button" class="btn ghost" id="cancelar">Cancelar</button>
+        <button type="button" class="btn ghost" id="cancelar">Cancelar seleção</button>
       </div>
     </div>
   </div>
   <p class="toast" id="toast" role="status"></p>
 </div>
 <script src="admin.js"></script>
+<script src="painel-lateral.js"></script>
 </body>
 </html>

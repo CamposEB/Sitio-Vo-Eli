@@ -143,6 +143,42 @@ lb.addEventListener('touchend', (e) => {
 /* ---------- Ano do rodapé ---------- */
 $('#ano').textContent = new Date().getFullYear();
 
+/* ---------- Preços atualizados pelo painel ---------- */
+fetch('/api/precos')
+  .then((r) => { if (!r.ok) throw new Error('Não foi possível carregar os valores.'); return r.json(); })
+  .then(({ precos }) => {
+    const lista = $('#prices');
+    lista.textContent = '';
+    precos.forEach((p) => {
+      const item = document.createElement('li');
+      item.className = 'price';
+      const titulo = document.createElement('h3');
+      titulo.textContent = p.titulo;
+      const valor = document.createElement('p');
+      valor.className = 'val';
+      valor.textContent = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(p.valor / 100);
+      const descricao = document.createElement('p');
+      descricao.textContent = p.descricao;
+      item.append(titulo, valor, descricao);
+      if (p.data_inicio || p.data_fim) {
+        const periodo = document.createElement('p');
+        periodo.className = 'price-period';
+        periodo.textContent = `Válido de ${p.data_inicio ? p.data_inicio.split('-').reverse().join('/') : '—'} até ${p.data_fim ? p.data_fim.split('-').reverse().join('/') : '—'}`;
+        item.appendChild(periodo);
+      }
+      lista.appendChild(item);
+    });
+  })
+  .catch(() => {
+    const lista = $('#prices');
+    if (lista && !lista.children.length) {
+      const item = document.createElement('li');
+      item.className = 'price';
+      item.textContent = 'Os valores estão temporariamente indisponíveis. Consulte pelo WhatsApp.';
+      lista.appendChild(item);
+    }
+  });
+
 /* ---------- Formulário: valida, monta a mensagem e abre o WhatsApp ---------- */
 const form = $('#orcamento');
 const campoData = $('#f-data');

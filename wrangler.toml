@@ -6,3 +6,7 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "sitio-vo-eli"
 database_id = "e9d408f3-b8a1-41d3-8410-589dd51be362"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "sitio-vo-eli-fotos"
