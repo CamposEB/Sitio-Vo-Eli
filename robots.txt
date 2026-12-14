@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /painel.html
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://sitio-vo-eli.pages.dev/sitemap.xml

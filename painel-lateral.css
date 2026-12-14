@@ -1,0 +1,47 @@
+/* Layout com menu lateral — carregar depois do admin.css */
+body{background:var(--paper)}
+#painel:not([hidden]){display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100svh}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.lateral{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:1.2rem .9rem;background:linear-gradient(180deg,#14361f,#0b2013);color:#fff;z-index:40}
+.lat-marca{display:flex;align-items:center;gap:.7rem;padding:.2rem .5rem 1.2rem;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:1rem}
+.lat-marca img{object-fit:contain;border-radius:50%;background:#fff;padding:2px}
+.lat-marca strong{display:block;font-family:var(--serif);font-size:1.1rem;line-height:1.15}
+.lat-marca small{color:#a9c4a3;font-size:.78rem}
+.menu{display:flex;flex-direction:column;gap:.2rem;overflow:auto}
+.menu a{display:flex;align-items:center;gap:.75rem;padding:.72rem .85rem;border-radius:10px;color:#cfe0c9;text-decoration:none;font-weight:700;font-size:.95rem;transition:background .15s,color .15s}
+.menu a:hover{background:rgba(255,255,255,.08);color:#fff}
+.menu a.ativo{background:rgba(217,165,60,.17);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.menu a.ativo .ic{color:var(--gold)}
+.lat-rodape{margin-top:auto;display:grid;gap:.45rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.12)}
+.lat-user{padding:0 .3rem .4rem;font-size:.8rem;color:#a9c4a3}
+.lat-user b{display:block;color:#fff;font-size:.95rem;text-transform:capitalize}
+.lat-rodape a,.lat-rodape button{display:block;width:100%;padding:.6rem .8rem;border:1px solid rgba(255,255,255,.22);border-radius:10px;background:none;color:#e6efe2;text-align:left;text-decoration:none;font-size:.88rem;font-weight:700}
+.lat-rodape a:hover,.lat-rodape button:hover{background:rgba(255,255,255,.1)}
+
+.conteudo{min-width:0}
+.topo-m{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:.8rem;padding:.85rem 1.6rem;background:rgba(247,244,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topo-m h1{font-size:1.45rem}
+.data-hoje{margin-left:auto;font-size:.85rem;color:var(--muted);text-transform:capitalize}
+#menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--forest);place-items:center}
+.scrim{position:fixed;inset:0;z-index:35;background:rgba(6,18,10,.55)}
+
+main{max-width:1040px;margin:0;padding:1.5rem 1.6rem 3rem}
+body[data-view="calendario"] main{padding-bottom:13rem}
+#calendario{max-width:680px}
+.barra{left:268px;padding-left:1.6rem}
+.barra-in{margin:0}
+body:not([data-view="calendario"]) .barra{display:none!important}
+
+@media(max-width:900px){
+  #painel:not([hidden]){grid-template-columns:1fr}
+  .lateral{position:fixed;left:0;top:0;bottom:0;width:280px;transform:translateX(-102%);transition:transform .25s ease;box-shadow:12px 0 40px rgba(0,0,0,.35)}
+  .lateral.aberto{transform:none}
+  #menu-btn{display:grid}
+  .topo-m{padding:.7rem 1rem}
+  .data-hoje{display:none}
+  main{padding:1rem 1rem 3rem}
+  body[data-view="calendario"] main{padding-bottom:14rem}
+  .barra{left:0;padding-left:1rem}
+  .barra-in{margin:0 auto}
+}
