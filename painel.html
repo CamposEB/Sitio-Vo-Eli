@@ -115,7 +115,6 @@
 
       <section class="card" id="acessos">
         <h2>Acessos do painel</h2>
-        <p class="dica">Yago pode criar e remover usuários. O segundo acesso pode ser cadastrado como <b>campos</b>, com uma senha definida aqui.</p>
         <form id="f-usuario" class="usuario-form">
           <label for="novo-usuario">Usuário</label><input id="novo-usuario" value="campos" minlength="3" maxlength="30" autocapitalize="none" required>
           <label for="nova-senha-usuario">Senha inicial (mínimo 8 caracteres)</label><input id="nova-senha-usuario" type="password" minlength="8" autocomplete="new-password" required>
@@ -125,7 +124,7 @@
       </section>
 
       <section class="card" id="historico">
-        <div class="sec-head"><div><h2>Histórico de alterações</h2><p class="dica">Últimas 100 alterações. As compatíveis podem ser desfeitas.</p></div><button type="button" class="btn sec peq" id="atualizar-historico">Atualizar</button></div>
+        <div class="sec-head"><div><h2>Histórico de alterações</h2><p class="dica">Últimas 100 alterações. As compatíveis podem ser desfeitas.</p></div><div class="acoes"><button type="button" class="btn sec peq perigo" id="limpar-historico">Limpar histórico</button><button type="button" class="btn sec peq" id="atualizar-historico">Atualizar</button></div></div>
         <ul id="lista-historico" class="lista-historico"></ul>
       </section>
 

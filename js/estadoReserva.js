@@ -72,15 +72,19 @@ export function precoBase(entradaISO) {
   return ativos.reduce((menor, p) => (p.valor < menor.valor ? p : menor), ativos[0]);
 }
 
-export function valorEstimado({ modalidade, entrada, descontoPercent } = {}) {
+export function valorEstimado({ modalidade, entrada, descontoPercent, finsDeSemana } = {}) {
   if (!['final-de-semana', 'feriados'].includes(modalidade)) return null;
   const base = precoBase(entrada);
   if (!base) return null;
-  let centavos = base.valor;
+  // O preço cadastrado é o do pacote de um fim de semana (sex a dom):
+  // períodos maiores somam um pacote por sexta-feira dentro do intervalo.
+  const mult = Math.max(1, Math.floor(Number(finsDeSemana) || 1));
+  let centavos = base.valor * mult;
   let rotulo = base.titulo;
+  if (mult > 1) rotulo += ` (${mult} fins de semana)`;
   if (descontoPercent) {
     centavos = Math.round(centavos * (1 - descontoPercent / 100));
-    rotulo = `${base.titulo} (promoção −${descontoPercent}%)`;
+    rotulo += ` (promoção −${descontoPercent}%)`;
   }
   return { centavos, texto: `${formatarBRL(centavos)} — ${rotulo}`, rotulo };
 }

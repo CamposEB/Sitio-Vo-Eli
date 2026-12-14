@@ -13,6 +13,13 @@ export async function onRequestGet({ request, env }) {
   })) });
 }
 
+export async function onRequestDelete({ request, env }) {
+  if (!origemOk(request)) return json({ erro: 'Origem inválida.' }, 403);
+  if (!(await acesso(request, env))) return semAcesso();
+  const r = await env.DB.prepare('DELETE FROM historico').run();
+  return json({ ok: true, apagados: r.meta?.changes ?? 0 });
+}
+
 export async function onRequestPost({ request, env }) {
   if (!origemOk(request)) return json({ erro: 'Origem inválida.' }, 403);
   const usuario = await acesso(request, env);

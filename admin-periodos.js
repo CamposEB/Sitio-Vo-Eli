@@ -43,7 +43,7 @@
       });
     } catch (e) {
       vazio.hidden = false;
-      vazio.textContent = 'Não foi possível carregar os períodos. Se for a primeira vez, aplique a migration 0001 (ver README) e recarregue.';
+      vazio.textContent = 'Não foi possível carregar os períodos agora. Recarregue a página e tente novamente.';
       void e;
     }
   }
@@ -111,6 +111,17 @@
       erro.textContent = err.message;
     }
     btn.disabled = false;
+  });
+
+  /* ----- Limpar histórico ----- */
+  $('#limpar-historico')?.addEventListener('click', async () => {
+    if (!confirm('Apagar todo o histórico de alterações? Esta ação não pode ser desfeita.')) return;
+    try {
+      await api('/api/admin/historico', { method: 'DELETE' });
+      location.reload();
+    } catch (e) {
+      alert(e.message);
+    }
   });
 
   carregarPeriodos();

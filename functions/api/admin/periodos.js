@@ -18,7 +18,14 @@ const SQL_TABELA = `CREATE TABLE IF NOT EXISTS periods (
 )`;
 const SQL_INDICE = 'CREATE INDEX IF NOT EXISTS idx_periods_dates ON periods(start_date, end_date)';
 
+const SQL_CLIENTES = `CREATE TABLE IF NOT EXISTS customers (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL, phone TEXT, email TEXT, notes TEXT,
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP
+)`;
+
 const garantirTabela = async (env) => {
+  await env.DB.prepare(SQL_CLIENTES).run();
   await env.DB.prepare(SQL_TABELA).run();
   await env.DB.prepare(SQL_INDICE).run();
 };

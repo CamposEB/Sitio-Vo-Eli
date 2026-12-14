@@ -195,11 +195,16 @@ function valorDaSelecao(e) {
   if (!e.entrada) return null;
   const fim = e.saida || e.entrada;
   let desconto = 0;
+  let sextas = 0;
   listar(e.entrada, fim).forEach((d) => {
     const p = diaInfo(d).promo;
     if (p && p.discountPercent && p.discountPercent > desconto) desconto = p.discountPercent;
+    if (new Date(d + 'T12:00:00').getDay() === 5) sextas++;
   });
-  return valorEstimado({ modalidade: e.modalidade, entrada: e.entrada, descontoPercent: desconto || undefined });
+  return valorEstimado({
+    modalidade: e.modalidade, entrada: e.entrada,
+    descontoPercent: desconto || undefined, finsDeSemana: Math.max(1, sextas)
+  });
 }
 
 function avisoRegras(e) {
