@@ -30,7 +30,7 @@ async function resolverFoto(src){
     if(!fotosEventos){ try{ fotosEventos=(await import('./fotos-eventos.js')).FOTOS_EVENTOS; }catch{ fotosEventos={}; } }
     return fotosEventos[src]||src;
   }
-  if(!fotosAmbientes){ try{ fotosAmbientes=(await import('./fotos-ambientes.js?v=20261215-2')).FOTOS_AMBIENTES; }catch{ fotosAmbientes={}; } }
+  if(!fotosAmbientes){ try{ fotosAmbientes=(await import('./fotos-ambientes.js?v=20261215-3')).FOTOS_AMBIENTES; }catch{ fotosAmbientes={}; } }
   return fotosAmbientes[src]||src;
 }
 

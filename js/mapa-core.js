@@ -28,6 +28,23 @@ export async function iniciarMapa() {
   const paraWebp = (src) => (/\.jpe?g$/i.test(src || '') ? src.replace(/\.jpe?g$/i, '.webp') : src);
   const ehMobile = () => matchMedia('(max-width:860px)').matches;
 
+
+  // Fotos novas vivem embutidas (data URI) em js/fotos-ambientes.js; o caminho
+  // assets/*.webp delas NÃO existe no servidor. Resolver antes de atribuir src,
+  // senão o navegador recebe HTML (fallback) e mostra só o texto alternativo.
+  let fotosCache = null;
+  async function resolverFoto(src) {
+    if (!src) return src;
+    if (!fotosCache) {
+      try { fotosCache = (await import('./fotos-ambientes.js?v=20261215-3')).FOTOS_AMBIENTES; }
+      catch { fotosCache = null; return src; }
+    }
+    return fotosCache[src] || src;
+  }
+  function aplicarFoto(img, src) {
+    resolverFoto(src).then((u) => { if (u) img.src = u; });
+  }
+
   const fotoEl = document.getElementById('amb-foto');
   const nomeEl = document.getElementById('amb-nome');
   const descEl = document.getElementById('amb-desc');
@@ -54,7 +71,7 @@ export async function iniciarMapa() {
   function mostrarFoto(src) {
     const amb = ambientes[atual];
     const alvo = src || amb.fotos[0];
-    fotoEl.src = ehMobile() ? paraWebp(alvo) : alvo;
+    aplicarFoto(fotoEl, ehMobile() ? paraWebp(alvo) : alvo);
     fotoEl.alt = amb.fotoAlt || amb.nome;
     thumbsBox.querySelectorAll('button').forEach((b) => {
       b.classList.toggle('ativo', b.dataset.src === alvo);
@@ -99,7 +116,7 @@ export async function iniciarMapa() {
       b.dataset.src = src;
       b.setAttribute('aria-label', `Ver foto de ${amb.nome}`);
       const img = document.createElement('img');
-      img.src = paraWebp(src); img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 48; img.decoding = 'async';
+      img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 48; img.decoding = 'async'; aplicarFoto(img, paraWebp(src));
       b.appendChild(img);
       b.addEventListener('click', () => mostrarFoto(src));
       thumbsBox.appendChild(b);
@@ -123,12 +140,10 @@ export async function iniciarMapa() {
     card.className = 'amb-card';
     card.setAttribute('aria-label', `${amb.nome}. Ver fotos e detalhes.`);
     const capa = amb.fotos[0] || '';
-    const capaHtml = /\.jpe?g$/i.test(capa)
-      ? `<picture><source media="(max-width:860px)" srcset="${paraWebp(capa)}"><img src="${capa}" alt="${amb.fotoAlt || amb.nome}" loading="lazy" width="800" height="600" decoding="async"></picture>`
-      : `<img src="${capa}" alt="${amb.fotoAlt || amb.nome}" loading="lazy" width="800" height="600" decoding="async">`;
     card.innerHTML = `
-      ${capaHtml}
+      <img alt="${amb.fotoAlt || amb.nome}" loading="lazy" width="800" height="600" decoding="async">
       <span class="amb-txt"><h3>${amb.nome}</h3><p>${amb.descricao || ''}</p></span>`;
+    aplicarFoto(card.querySelector('img'), ehMobile() ? paraWebp(capa) : capa);
     card.addEventListener('click', () => { pararTour(); abrir(i); });
     grade.appendChild(card);
     cards.push(card);

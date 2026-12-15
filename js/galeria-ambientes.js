@@ -2,7 +2,7 @@
 // + vídeo do tour (js/video-tour.js, só ao clicar).
 let cache = null;
 async function fotos() {
-  if (!cache) { try { cache = (await import('./fotos-ambientes.js?v=20261215-2')).FOTOS_AMBIENTES; } catch { cache = {}; } }
+  if (!cache) { try { cache = (await import('./fotos-ambientes.js?v=20261215-3')).FOTOS_AMBIENTES; } catch { return {}; } }
   return cache;
 }
 async function resolver(img) {
@@ -11,12 +11,23 @@ async function resolver(img) {
   if (mapa[chave]) { img.src = mapa[chave]; img.dataset.ok = '1'; }
 }
 const imgs = Array.from(document.querySelectorAll('img[data-foto]'));
+// Não depender só do observer: resolve já as próximas da tela e usa o
+// observer + uma varredura tardia como rede de segurança (mobile/lento).
+function pertoDaTela(img) {
+  const r = img.getBoundingClientRect();
+  return r.top < innerHeight + 600 && r.bottom > -600;
+}
+imgs.filter(pertoDaTela).forEach(resolver);
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { io.unobserve(e.target); resolver(e.target); }
-  }), { rootMargin: '400px' });
+  }), { rootMargin: '600px' });
   imgs.forEach((i) => io.observe(i));
 } else imgs.forEach(resolver);
+setTimeout(() => imgs.filter((i) => !i.dataset.ok && pertoDaTela(i)).forEach(resolver), 2500);
+addEventListener('scroll', () => {
+  imgs.filter((i) => !i.dataset.ok && pertoDaTela(i)).forEach(resolver);
+}, { passive: true });
 
 // Miniaturas do card trocam a foto principal do quarto.
 document.querySelectorAll('.quarto-card').forEach((card) => {
@@ -37,7 +48,7 @@ btnVideo?.addEventListener('click', async () => {
   btnVideo.disabled = true;
   const rotulo = btnVideo.querySelector('span'); if (rotulo) rotulo.textContent = 'Carregando o vídeo…';
   try {
-    const { VIDEO_TOUR } = await import('./video-tour.js?v=20261215-2');
+    const { VIDEO_TOUR } = await import('./video-tour.js?v=20261215-3');
     const box = document.getElementById('tour-video-box');
     box.innerHTML = `<video controls autoplay playsinline preload="auto" src="${VIDEO_TOUR}"></video>`;
     box.hidden = false; btnVideo.hidden = true;

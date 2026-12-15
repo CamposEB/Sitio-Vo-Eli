@@ -4,9 +4,9 @@ if (alvo && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver(([en]) => {
     if (!en.isIntersecting) return;
     io.disconnect();
-    import('./mapa-core.js').then((m) => m.iniciarMapa()).catch(() => {});
+    import('./mapa-core.js?v=20261215-3').then((m) => m.iniciarMapa()).catch(() => {});
   }, { rootMargin: '300px' });
   io.observe(alvo);
 } else if (alvo) {
-  import('./mapa-core.js').then((m) => m.iniciarMapa()).catch(() => {});
+  import('./mapa-core.js?v=20261215-3').then((m) => m.iniciarMapa()).catch(() => {});
 }
