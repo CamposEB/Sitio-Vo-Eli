@@ -23,8 +23,16 @@ const semPreencher=(v)=>(v||[]).filter((x)=>!/PREENCHER/.test(x));
 function listaDe(valores) {
   return semPreencher(valores).map((v) => `<li>${v}</li>`).join('');
 }
-let fotosEventos=null;
-async function resolverFoto(src){ if(!src||!src.includes('casamento-')&&!src.includes('aniversario-')) return src; if(!fotosEventos){ try{ fotosEventos=(await import('./fotos-eventos.js')).FOTOS_EVENTOS; }catch{ fotosEventos={}; } } return fotosEventos[src]||src; }
+let fotosEventos=null; let fotosAmbientes=null;
+async function resolverFoto(src){
+  if(!src) return src;
+  if(src.includes('casamento-')||src.includes('aniversario-')){
+    if(!fotosEventos){ try{ fotosEventos=(await import('./fotos-eventos.js')).FOTOS_EVENTOS; }catch{ fotosEventos={}; } }
+    return fotosEventos[src]||src;
+  }
+  if(!fotosAmbientes){ try{ fotosAmbientes=(await import('./fotos-ambientes.js?v=20261215-2')).FOTOS_AMBIENTES; }catch{ fotosAmbientes={}; } }
+  return fotosAmbientes[src]||src;
+}
 
 // Celular usa o WebP leve; desktop usa o JPG de alta qualidade.
 function paraWebp(src) {

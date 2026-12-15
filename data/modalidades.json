@@ -41,7 +41,7 @@
       "descricao": "Um dia inteiro no sítio, sem pernoitar.",
       "inclui": [],
       "condicoes": [],
-      "foto": "assets/piscina.webp",
+      "foto": "assets/piscina-grande.webp",
       "fotoAlt": "Piscina com deck de pedra e cobertura de palha",
       "regras": {
         "minNoites": 0,
@@ -115,14 +115,22 @@
       "descricao": "Reunir amigos e família em volta da mesa grande e da churrasqueira.",
       "inclui": [],
       "condicoes": [],
-      "foto": "assets/area-gourmet-800.jpg",
-      "fotoAlt": "Área gourmet coberta com mesa grande",
+      "foto": "assets/confraternizacao-mesa.webp",
+      "fotoAlt": "Mesa grande da área gourmet pronta para reunir o grupo",
       "regras": {
         "minNoites": null,
         "entradaDias": null,
         "saidaDias": null,
         "aviso": null
-      }
+      },
+      "galeria": [
+        "assets/confraternizacao-mesa.webp",
+        "assets/mesa-grande-varanda.webp",
+        "assets/varanda-gourmet.webp",
+        "assets/area-gourmet-mesa.webp",
+        "assets/fogao-lenha.webp",
+        "assets/cantinho-banco.webp"
+      ]
     },
     {
       "id": "corporativos",
@@ -133,7 +141,7 @@
       "descricao": "Um encontro de equipe fora da cidade, com espaço para todo mundo.",
       "inclui": [],
       "condicoes": [],
-      "foto": "assets/sala.webp",
+      "foto": "assets/sala-sofas.webp",
       "fotoAlt": "Sala ampla com sofás",
       "regras": {
         "minNoites": null,

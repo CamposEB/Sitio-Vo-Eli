@@ -23,7 +23,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunitosans-400.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261215-2">
 <link rel="stylesheet" href="calendario.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sítio Vô Eli e Vovó Niltinha","description":"Aluguel do sítio completo em Areia Branca, Macaé – RJ, com piscinas, lago natural, churrasqueira, campo de futebol, sinuca e 5 quartos com ar-condicionado.","url":"https://sitio-vo-eli.pages.dev/","image":"https://sitio-vo-eli.pages.dev/assets/og-image.webp","sameAs":["https://www.instagram.com/sitiovoelievoniltinha"],"address":{"@type":"PostalAddress","addressLocality":"Macaé","addressRegion":"RJ","addressCountry":"BR","streetAddress":"Areia Branca"},"checkinTime":"08:00","checkoutTime":"18:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscinas","value":true},{"@type":"LocationFeatureSpecification","name":"Lago natural","value":true},{"@type":"LocationFeatureSpecification","name":"Churrasqueira","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true}]}
@@ -78,7 +78,7 @@
   </article>
   <article class="scene" style="--i:1">
     <div class="scene__painel"><span>02 / 06</span><h2>Chegou, é só mergulhar.</h2><p>Piscina adulta e infantil para todo mundo.</p><div class="scene__prog" aria-hidden="true"><i style="--p:33%"></i></div></div>
-    <div class="scene__foto"><img src="assets/piscina.webp" srcset="assets/piscina-800.webp 800w, assets/piscina.webp 960w" sizes="(max-width:860px) 100vw, 58vw" alt="Piscina com deck de pedra e cobertura de palha" width="960" height="1280" loading="lazy"></div>
+    <div class="scene__foto"><img data-foto="assets/piscina-grande.webp" alt="Piscina com deck de pedra, palmeiras e cobertura de palha" width="1000" height="750" loading="lazy"></div>
   </article>
   <article class="scene" style="--i:2">
     <div class="scene__painel"><span>03 / 06</span><h2>A casa recebe todo mundo junto.</h2><p>5 quartos com ar-condicionado e 5 banheiros.</p><div class="scene__prog" aria-hidden="true"><i style="--p:50%"></i></div></div>
@@ -94,7 +94,7 @@
   </article>
   <article class="scene" style="--i:5">
     <div class="scene__painel"><span>06 / 06</span><h2>Descansar também faz parte.</h2><p>Ideal para até 15 pessoas, com conforto para todos.</p><div class="scene__prog" aria-hidden="true"><i style="--p:100%"></i></div></div>
-    <div class="scene__foto"><img src="assets/quarto-duplo.webp" srcset="assets/quarto-duplo-800.webp 800w, assets/quarto-duplo.webp 1280w" sizes="(max-width:860px) 100vw, 58vw" alt="Quarto com duas camas de casal e ar-condicionado" width="1280" height="960" loading="lazy"></div>
+    <div class="scene__foto"><img data-foto="assets/quarto-2.webp" alt="Quarto com duas camas de casal e ar-condicionado" width="1000" height="750" loading="lazy"></div>
   </article>
 </section>
 
@@ -115,7 +115,7 @@
       <p>Sítio Vô Eli e Vovó Niltinha: o nome é uma homenagem a eles dois, que deram identidade a este lugar.</p>
     </article>
     <article class="hist-card">
-      <img src="assets/sala.webp" srcset="assets/sala-800.webp 800w, assets/sala.webp 1280w" sizes="80vw" alt="Sala aconchegante com sofás e lareira de tijolos" width="1280" height="960" loading="lazy">
+      <img data-foto="assets/sala-sofas.webp" alt="Sala aconchegante com sofás e lareira de tijolos" width="1000" height="750" loading="lazy">
             <h3>O refúgio da família</h3>
       <p>Com o tempo, o sítio virou o refúgio da família: dias de piscina, churrasco e longas conversas.</p>
     </article>
@@ -203,7 +203,7 @@
 
   <div class="tab-panels">
     <div class="tab-panel" role="tabpanel" id="tab-principal" aria-labelledby="tab-btn-principal">
-      <img src="assets/sala.webp" srcset="assets/sala-800.webp 800w, assets/sala.webp 1280w" sizes="(max-width:860px) 100vw, 560px" alt="Sala da casa principal com sofás e lareira de tijolos" width="1280" height="960" loading="lazy">
+      <img data-foto="assets/sala-lareira.webp" alt="Sala da casa principal com sofás e lareira de tijolos" width="1000" height="750" loading="lazy">
       <div class="tab-content">
         <details><summary>Suíte master — 1 cama queen</summary><p>1 cama queen, com banheiro na suíte.</p></details>
         <details><summary>Dois quartos — 2 camas de casal em cada</summary><p>Dois quartos com duas camas de casal cada um.</p></details>
@@ -212,7 +212,7 @@
       </div>
     </div>
     <div class="tab-panel" role="tabpanel" id="tab-anexo" aria-labelledby="tab-btn-anexo" hidden>
-      <img src="assets/quarto-duplo.webp" srcset="assets/quarto-duplo-800.webp 800w, assets/quarto-duplo.webp 1280w" sizes="(max-width:860px) 100vw, 560px" alt="Quarto do anexo com duas camas de casal e ar-condicionado" width="1280" height="960" loading="lazy">
+      <img data-foto="assets/corredor-anexo.webp" alt="Corredor da casa anexo com cama de solteiro" width="750" height="1000" loading="lazy">
       <div class="tab-content">
         <details><summary>Suíte do anexo — 1 cama de casal + banheiro</summary><p>Suíte com 1 cama de casal e banheiro próprio.</p></details>
         <details><summary>Quarto do anexo — 2 camas de casal</summary><p>Quarto com duas camas de casal.</p></details>
@@ -220,9 +220,9 @@
       </div>
     </div>
     <div class="tab-panel" role="tabpanel" id="tab-lazer" aria-labelledby="tab-btn-lazer" hidden>
-      <img src="assets/sinuca.webp" alt="Mesa de sinuca na área coberta" width="960" height="1280" loading="lazy">
+      <img data-foto="assets/pebolim-sinuca.webp" alt="Pebolim e mesa de sinuca na área coberta" width="750" height="1000" loading="lazy">
       <div class="tab-content">
-        <details><summary>Mesa de sinuca</summary><p>Sinuca na área coberta, para a noite depois do churrasco.</p></details>
+        <details><summary>Sinuca e pebolim</summary><p>Sinuca e pebolim na área coberta, para a noite depois do churrasco.</p></details>
         <details><summary>Banheiros externos de apoio</summary><p>2 banheiros externos de apoio na área de lazer.</p></details>
         <details><summary>Área gourmet e churrasqueira</summary><p>Área coberta com mesa grande e churrasqueira de tijolos.</p></details>
       </div>
@@ -235,7 +235,7 @@
       </div>
     </div>
     <div class="tab-panel" role="tabpanel" id="tab-piscinas" aria-labelledby="tab-btn-piscinas" hidden>
-      <img src="assets/piscina.webp" srcset="assets/piscina-800.webp 800w, assets/piscina.webp 960w" sizes="(max-width:860px) 100vw, 560px" alt="Piscina com deck de pedra e cobertura de palha" width="960" height="1280" loading="lazy">
+      <img data-foto="assets/piscina-grande.webp" alt="Piscina com deck de pedra, palmeiras e cobertura de palha" width="1000" height="750" loading="lazy">
       <div class="tab-content">
         <details><summary>Piscina adulta</summary><p>Piscina para os adultos, com deck de pedra.</p></details>
         <details><summary>Piscina infantil</summary><p>Piscina para as crianças.</p></details>
@@ -253,13 +253,38 @@
 
   <h3 class="quartos-titulo">Os quartos, um a um</h3>
   <div class="quartos-grid">
-    <article class="quarto-card"><img src="assets/quarto-suite.webp" alt="Suíte master da casa principal" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Suíte master</h4><ul><li>1 cama queen</li><li>Banheiro na suíte</li></ul></div></article>
-    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto 2</div><div><span>Casa principal</span><h4>Quarto 2</h4><ul><li>2 camas de casal</li></ul></div></article>
-    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto 3</div><div><span>Casa principal</span><h4>Quarto 3</h4><ul><li>2 camas de casal</li></ul></div></article>
-    <article class="quarto-card"><img src="assets/sala.webp" alt="Sala da casa principal com sofás" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Sala</h4><ul><li>5 sofá-camas</li></ul></div></article>
-    <article class="quarto-card"><img src="assets/quarto-casal.webp" alt="Suíte da casa anexo com cama de casal" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Suíte do anexo</h4><ul><li>1 cama de casal</li><li>Banheiro próprio</li></ul></div></article>
-    <article class="quarto-card"><img src="assets/quarto-duplo.webp" alt="Quarto do anexo com duas camas de casal e ar-condicionado" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Quarto do anexo</h4><ul><li>2 camas de casal</li></ul></div></article>
-    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Corredor</div><div><span>Casa anexo</span><h4>Corredor</h4><ul><li>1 cama de solteiro</li><li>Sem ar-condicionado</li></ul></div></article>
+    <article class="quarto-card"><img class="quarto-foto" data-foto="assets/suite-master.webp" alt="Suíte master com cama queen e janela para a piscina" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Suíte master</h4><ul><li>1 cama queen</li><li>Banheiro na suíte</li></ul><div class="quarto-galeria"><button type="button" data-foto="assets/suite-master.webp" aria-label="Ver foto: Suíte master"><img data-foto="assets/suite-master.webp" alt="Suíte master" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/banheiro-suite-master.webp" aria-label="Ver foto: Banheiro da suíte master"><img data-foto="assets/banheiro-suite-master.webp" alt="Banheiro da suíte master" loading="lazy" width="120" height="90"></button></div></div></article>
+    <article class="quarto-card"><img class="quarto-foto" data-foto="assets/quarto-2.webp" alt="Quarto 2 com duas camas de casal e ar-condicionado" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Quarto 2</h4><ul><li>2 camas de casal</li><li>Ar-condicionado</li></ul></div></article>
+    <article class="quarto-card"><img class="quarto-foto" data-foto="assets/quarto-3.webp" alt="Quarto 3 com duas camas de casal" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Quarto 3</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><img class="quarto-foto" data-foto="assets/sala-lareira.webp" alt="Sala da casa principal com sofás e lareira de tijolos" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Sala</h4><ul><li>5 sofá-camas</li></ul><div class="quarto-galeria"><button type="button" data-foto="assets/sala-lareira.webp" aria-label="Ver foto: Sala com lareira"><img data-foto="assets/sala-lareira.webp" alt="Sala com lareira" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/sala-sofas.webp" aria-label="Ver foto: Sofás da sala"><img data-foto="assets/sala-sofas.webp" alt="Sofás da sala" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/sala-poltronas.webp" aria-label="Ver foto: Poltronas da sala"><img data-foto="assets/sala-poltronas.webp" alt="Poltronas da sala" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/banheiro-casa-principal.webp" aria-label="Ver foto: Banheiro da casa principal"><img data-foto="assets/banheiro-casa-principal.webp" alt="Banheiro da casa principal" loading="lazy" width="120" height="90"></button></div></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Suíte do anexo</div><div><span>Casa anexo</span><h4>Suíte do anexo</h4><ul><li>1 cama de casal</li><li>Banheiro próprio</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto do anexo</div><div><span>Casa anexo</span><h4>Quarto do anexo</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><img class="quarto-foto" data-foto="assets/corredor-anexo.webp" alt="Corredor da casa anexo com cama de solteiro e espelho" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Corredor</h4><ul><li>1 cama de solteiro</li><li>Sem ar-condicionado</li></ul></div></article>
+  </div>
+  <h3 class="quartos-titulo">Área de lazer em fotos</h3>
+  <div class="lazer-grid">
+      <figure><img data-foto="assets/piscina-grande.webp" alt="Piscina adulta com deck de pedra" loading="lazy" width="800" height="600"><figcaption>Piscina adulta com deck de pedra</figcaption></figure>
+      <figure><img data-foto="assets/piscinas-palapa.webp" alt="Piscinas e cobertura de palha" loading="lazy" width="800" height="600"><figcaption>Piscinas e cobertura de palha</figcaption></figure>
+      <figure><img data-foto="assets/piscina-infantil-casa.webp" alt="Piscina infantil e casa ao fundo" loading="lazy" width="800" height="600"><figcaption>Piscina infantil e casa ao fundo</figcaption></figure>
+      <figure><img data-foto="assets/ducha-piscina-infantil.webp" alt="Ducha e piscina infantil" loading="lazy" width="800" height="600"><figcaption>Ducha e piscina infantil</figcaption></figure>
+      <figure><img data-foto="assets/varanda-lago.webp" alt="Varanda coberta ao lado do lago" loading="lazy" width="800" height="600"><figcaption>Varanda coberta ao lado do lago</figcaption></figure>
+      <figure><img data-foto="assets/confraternizacao-mesa.webp" alt="Mesa grande da área gourmet" loading="lazy" width="800" height="600"><figcaption>Mesa grande da área gourmet</figcaption></figure>
+      <figure><img data-foto="assets/mesa-grande-varanda.webp" alt="Mesa grande na varanda" loading="lazy" width="800" height="600"><figcaption>Mesa grande na varanda</figcaption></figure>
+      <figure><img data-foto="assets/varanda-gourmet.webp" alt="Varanda da área gourmet" loading="lazy" width="800" height="600"><figcaption>Varanda da área gourmet</figcaption></figure>
+      <figure><img data-foto="assets/area-gourmet-mesa.webp" alt="Área gourmet com mesa posta" loading="lazy" width="800" height="600"><figcaption>Área gourmet com mesa posta</figcaption></figure>
+      <figure><img data-foto="assets/sinuca.webp" alt="Mesa de sinuca" loading="lazy" width="800" height="600"><figcaption>Mesa de sinuca</figcaption></figure>
+      <figure><img data-foto="assets/pebolim-sinuca.webp" alt="Pebolim e sinuca" loading="lazy" width="800" height="600"><figcaption>Pebolim e sinuca</figcaption></figure>
+      <figure><img data-foto="assets/fogao-lenha.webp" alt="Fogão a lenha e churrasqueira de tijolos" loading="lazy" width="800" height="600"><figcaption>Fogão a lenha e churrasqueira de tijolos</figcaption></figure>
+      <figure><img data-foto="assets/cantinho-banco.webp" alt="Cantinho com banco de madeira" loading="lazy" width="800" height="600"><figcaption>Cantinho com banco de madeira</figcaption></figure>
+      <figure><img data-foto="assets/banheiro-externo.webp" alt="Banheiro externo de apoio" loading="lazy" width="800" height="600"><figcaption>Banheiro externo de apoio</figcaption></figure>
+  </div>
+  <div class="tour-video">
+    <h3>Passeio pelos quartos e pela sala</h3>
+    <button type="button" id="btn-tour-video" aria-label="Assistir ao vídeo do passeio pelos quartos e pela sala">
+      <img data-foto="assets/tour-poster.webp" alt="" loading="lazy" width="800" height="600">
+      <span aria-hidden="true">▶ Assistir ao vídeo</span>
+    </button>
+    <div id="tour-video-box" hidden></div>
   </div>
   <div class="feats">
     <div class="feats-stats">
@@ -390,8 +415,9 @@
 <script type="module" src="js/hero.js"></script>
 <script type="module" src="js/cenas.js"></script>
 <script type="module" src="js/mapa.js"></script>
-<script type="module" src="js/modalidades.js"></script>
+<script type="module" src="js/modalidades.js?v=20261215-2"></script>
 <script type="module" src="js/estrutura.js"></script>
+<script type="module" src="js/galeria-ambientes.js?v=20261215-2"></script>
 <script type="module" src="js/calendario.js"></script>
 </body>
 </html>

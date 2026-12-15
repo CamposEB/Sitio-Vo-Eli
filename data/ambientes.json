@@ -6,9 +6,11 @@
       "x": 58,
       "y": 30,
       "fotos": [
-        "assets/casa-frente.webp",
-        "assets/sala.webp",
-        "assets/quarto-suite.webp"
+        "assets/sala-lareira.webp",
+        "assets/suite-master.webp",
+        "assets/quarto-2.webp",
+        "assets/quarto-3.webp",
+        "assets/banheiro-casa-principal.webp"
       ],
       "fotoAlt": "Casa principal com varanda e jardim",
       "video": null,
@@ -27,10 +29,9 @@
       "x": 74,
       "y": 44,
       "fotos": [
-        "assets/quarto-duplo.webp",
-        "assets/quarto-casal.webp"
+        "assets/corredor-anexo.webp"
       ],
-      "fotoAlt": "Quartos da casa anexo com camas de casal e ar-condicionado",
+      "fotoAlt": "Corredor da casa anexo com cama de solteiro",
       "video": null,
       "tour360": null,
       "descricao": "Suíte com cama de casal e banheiro, quarto com duas camas de casal e cama de solteiro no corredor, sem ar-condicionado.",
@@ -46,7 +47,10 @@
       "x": 52,
       "y": 52,
       "fotos": [
-        "assets/piscina.webp"
+        "assets/piscina-grande.webp",
+        "assets/piscinas-palapa.webp",
+        "assets/piscina-infantil-casa.webp",
+        "assets/ducha-piscina-infantil.webp"
       ],
       "fotoAlt": "Piscina com deck de pedra e cobertura de palha",
       "video": null,
@@ -80,10 +84,10 @@
       "x": 40,
       "y": 38,
       "fotos": [
-        "assets/churrasqueira.webp",
-        "assets/area-gourmet-800.jpg",
-        "assets/area-coberta-800.jpg",
-        "assets/cozinha.jpg"
+        "assets/confraternizacao-mesa.webp",
+        "assets/fogao-lenha.webp",
+        "assets/area-gourmet-mesa.webp",
+        "assets/mesa-grande-varanda.webp"
       ],
       "fotoAlt": "Churrasqueira de tijolos e área gourmet coberta",
       "video": null,
@@ -119,14 +123,18 @@
       "x": 34,
       "y": 26,
       "fotos": [
-        "assets/sinuca.webp"
+        "assets/pebolim-sinuca.webp",
+        "assets/sinuca.webp",
+        "assets/varanda-lago.webp",
+        "assets/banheiro-externo.webp"
       ],
       "fotoAlt": "Mesa de sinuca na área coberta",
       "video": null,
       "tour360": null,
-      "descricao": "Mesa de sinuca na área coberta e dois banheiros externos de apoio.",
+      "descricao": "Sinuca e pebolim na área coberta e dois banheiros externos de apoio.",
       "itens": [
         "Mesa de sinuca",
+        "Pebolim",
         "2 banheiros externos de apoio"
       ]
     }
@@ -136,31 +144,36 @@
       "id": "suite-master",
       "nome": "Suíte master",
       "casa": "Casa principal",
-      "foto": "assets/quarto-suite.webp",
-      "fotoAlt": "Suíte master da casa principal",
+      "foto": "assets/suite-master.webp",
+      "fotoAlt": "Suíte master com cama queen",
       "capacidade": null,
       "itens": [
         "1 cama queen",
         "Banheiro na suíte"
+      ],
+      "galeria": [
+        "assets/suite-master.webp",
+        "assets/banheiro-suite-master.webp"
       ]
     },
     {
       "id": "quarto-2",
       "nome": "Quarto 2",
       "casa": "Casa principal",
-      "foto": null,
-      "fotoAlt": "",
+      "foto": "assets/quarto-2.webp",
+      "fotoAlt": "Quarto 2 com duas camas de casal e ar-condicionado",
       "capacidade": null,
       "itens": [
-        "2 camas de casal"
+        "2 camas de casal",
+        "Ar-condicionado"
       ]
     },
     {
       "id": "quarto-3",
       "nome": "Quarto 3",
       "casa": "Casa principal",
-      "foto": null,
-      "fotoAlt": "",
+      "foto": "assets/quarto-3.webp",
+      "fotoAlt": "Quarto 3 com duas camas de casal",
       "capacidade": null,
       "itens": [
         "2 camas de casal"
@@ -170,19 +183,25 @@
       "id": "sala-sofa-camas",
       "nome": "Sala",
       "casa": "Casa principal",
-      "foto": "assets/sala.webp",
+      "foto": "assets/sala-lareira.webp",
       "fotoAlt": "Sala da casa principal com sofás",
       "capacidade": null,
       "itens": [
         "5 sofá-camas"
+      ],
+      "galeria": [
+        "assets/sala-lareira.webp",
+        "assets/sala-sofas.webp",
+        "assets/sala-poltronas.webp",
+        "assets/banheiro-casa-principal.webp"
       ]
     },
     {
       "id": "suite-anexo",
       "nome": "Suíte do anexo",
       "casa": "Casa anexo",
-      "foto": "assets/quarto-casal.webp",
-      "fotoAlt": "Suíte da casa anexo com cama de casal",
+      "foto": null,
+      "fotoAlt": "",
       "capacidade": null,
       "itens": [
         "1 cama de casal",
@@ -193,8 +212,8 @@
       "id": "quarto-anexo",
       "nome": "Quarto do anexo",
       "casa": "Casa anexo",
-      "foto": "assets/quarto-duplo.webp",
-      "fotoAlt": "Quarto do anexo com duas camas de casal e ar-condicionado",
+      "foto": null,
+      "fotoAlt": "",
       "capacidade": null,
       "itens": [
         "2 camas de casal"
@@ -204,8 +223,8 @@
       "id": "corredor",
       "nome": "Corredor",
       "casa": "Casa anexo",
-      "foto": null,
-      "fotoAlt": "",
+      "foto": "assets/corredor-anexo.webp",
+      "fotoAlt": "Corredor da casa anexo com cama de solteiro",
       "capacidade": null,
       "itens": [
         "1 cama de solteiro",
