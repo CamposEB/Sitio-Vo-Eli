@@ -41,4 +41,20 @@ document.querySelectorAll('.quarto-card').forEach((card) => {
     });
   });
 });
-// Vídeo do tour: aguardando link do YouTube (poster estático no HTML).
+// Vídeo do tour no YouTube (Shorts): poster + clique carrega o iframe
+// (youtube-nocookie, autoplay após o clique), sem pesar a abertura.
+document.querySelectorAll('.tour-yt[data-youtube-id]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.youtubeId;
+    const wrap = document.createElement('div');
+    wrap.className = 'tour-yt-frame';
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    iframe.title = 'Passeio pelos quartos e pela sala — Sítio Vô Eli e Vovó Niltinha';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allowFullscreen = true;
+    wrap.appendChild(iframe);
+    btn.replaceWith(wrap);
+  }, { once: true });
+});
