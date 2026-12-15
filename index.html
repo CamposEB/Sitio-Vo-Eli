@@ -23,7 +23,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-600.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/nunitosans-400.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=20261215-2">
+<link rel="stylesheet" href="style.css?v=20261215-4">
 <link rel="stylesheet" href="calendario.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Sítio Vô Eli e Vovó Niltinha","description":"Aluguel do sítio completo em Areia Branca, Macaé – RJ, com piscinas, lago natural, churrasqueira, campo de futebol, sinuca e 5 quartos com ar-condicionado.","url":"https://sitio-vo-eli.pages.dev/","image":"https://sitio-vo-eli.pages.dev/assets/og-image.webp","sameAs":["https://www.instagram.com/sitiovoelievoniltinha"],"address":{"@type":"PostalAddress","addressLocality":"Macaé","addressRegion":"RJ","addressCountry":"BR","streetAddress":"Areia Branca"},"checkinTime":"08:00","checkoutTime":"18:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscinas","value":true},{"@type":"LocationFeatureSpecification","name":"Lago natural","value":true},{"@type":"LocationFeatureSpecification","name":"Churrasqueira","value":true},{"@type":"LocationFeatureSpecification","name":"Wi-Fi","value":true}]}
@@ -257,8 +257,8 @@
     <article class="quarto-card"><img class="quarto-foto" data-foto="assets/quarto-2.webp" alt="Quarto 2 com duas camas de casal e ar-condicionado" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Quarto 2</h4><ul><li>2 camas de casal</li><li>Ar-condicionado</li></ul></div></article>
     <article class="quarto-card"><img class="quarto-foto" data-foto="assets/quarto-3.webp" alt="Quarto 3 com duas camas de casal" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Quarto 3</h4><ul><li>2 camas de casal</li></ul></div></article>
     <article class="quarto-card"><img class="quarto-foto" data-foto="assets/sala-lareira.webp" alt="Sala da casa principal com sofás e lareira de tijolos" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Sala</h4><ul><li>5 sofá-camas</li></ul><div class="quarto-galeria"><button type="button" data-foto="assets/sala-lareira.webp" aria-label="Ver foto: Sala com lareira"><img data-foto="assets/sala-lareira.webp" alt="Sala com lareira" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/sala-sofas.webp" aria-label="Ver foto: Sofás da sala"><img data-foto="assets/sala-sofas.webp" alt="Sofás da sala" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/sala-poltronas.webp" aria-label="Ver foto: Poltronas da sala"><img data-foto="assets/sala-poltronas.webp" alt="Poltronas da sala" loading="lazy" width="120" height="90"></button><button type="button" data-foto="assets/banheiro-casa-principal.webp" aria-label="Ver foto: Banheiro da casa principal"><img data-foto="assets/banheiro-casa-principal.webp" alt="Banheiro da casa principal" loading="lazy" width="120" height="90"></button></div></div></article>
-    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Suíte do anexo</div><div><span>Casa anexo</span><h4>Suíte do anexo</h4><ul><li>1 cama de casal</li><li>Banheiro próprio</li></ul></div></article>
-    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto do anexo</div><div><span>Casa anexo</span><h4>Quarto do anexo</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto"><span class="sem-foto-icone" aria-hidden="true">🛏</span><strong>Suíte do anexo</strong><small>Foto em breve</small></div><div><span>Casa anexo</span><h4>Suíte do anexo</h4><ul><li>1 cama de casal</li><li>Banheiro próprio</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto"><span class="sem-foto-icone" aria-hidden="true">🛏</span><strong>Quarto do anexo</strong><small>Foto em breve</small></div><div><span>Casa anexo</span><h4>Quarto do anexo</h4><ul><li>2 camas de casal</li></ul></div></article>
     <article class="quarto-card"><img class="quarto-foto" data-foto="assets/corredor-anexo.webp" alt="Corredor da casa anexo com cama de solteiro e espelho" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Corredor</h4><ul><li>1 cama de solteiro</li><li>Sem ar-condicionado</li></ul></div></article>
   </div>
   <h3 class="quartos-titulo">Área de lazer em fotos</h3>
@@ -280,11 +280,11 @@
   </div>
   <div class="tour-video">
     <h3>Passeio pelos quartos e pela sala</h3>
-    <button type="button" id="btn-tour-video" aria-label="Assistir ao vídeo do passeio pelos quartos e pela sala">
-      <img data-foto="assets/tour-poster.webp" alt="" loading="lazy" width="800" height="600">
-      <span aria-hidden="true">▶ Assistir ao vídeo</span>
-    </button>
-    <div id="tour-video-box" hidden></div>
+    <!-- Vídeo: aguardando link do YouTube; ao receber, trocar o figure pelo iframe embed (youtube-nocookie) mantendo o poster como capa. -->
+    <figure class="tour-poster" data-youtube-embed="pendente">
+      <img data-foto="assets/tour-poster.webp" alt="Quarto da casa principal" loading="lazy" width="800" height="600">
+      <figcaption>Vídeo do passeio em breve</figcaption>
+    </figure>
   </div>
   <div class="feats">
     <div class="feats-stats">
@@ -417,7 +417,7 @@
 <script type="module" src="js/mapa.js?v=20261215-3"></script>
 <script type="module" src="js/modalidades.js?v=20261215-3"></script>
 <script type="module" src="js/estrutura.js"></script>
-<script type="module" src="js/galeria-ambientes.js?v=20261215-3"></script>
+<script type="module" src="js/galeria-ambientes.js?v=20261215-4"></script>
 <script type="module" src="js/calendario.js"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 // + vídeo do tour (js/video-tour.js, só ao clicar).
 let cache = null;
 async function fotos() {
-  if (!cache) { try { cache = (await import('./fotos-ambientes.js?v=20261215-3')).FOTOS_AMBIENTES; } catch { return {}; } }
+  if (!cache) { try { cache = (await import('./fotos-ambientes.js?v=20261215-4')).FOTOS_AMBIENTES; } catch { return {}; } }
   return cache;
 }
 async function resolver(img) {
@@ -41,19 +41,4 @@ document.querySelectorAll('.quarto-card').forEach((card) => {
     });
   });
 });
-
-// Vídeo: poster + clique; o arquivo só baixa depois do clique.
-const btnVideo = document.getElementById('btn-tour-video');
-btnVideo?.addEventListener('click', async () => {
-  btnVideo.disabled = true;
-  const rotulo = btnVideo.querySelector('span'); if (rotulo) rotulo.textContent = 'Carregando o vídeo…';
-  try {
-    const { VIDEO_TOUR } = await import('./video-tour.js?v=20261215-3');
-    const box = document.getElementById('tour-video-box');
-    box.innerHTML = `<video controls autoplay playsinline preload="auto" src="${VIDEO_TOUR}"></video>`;
-    box.hidden = false; btnVideo.hidden = true;
-  } catch {
-    btnVideo.disabled = false;
-    if (rotulo) rotulo.textContent = 'Não foi possível carregar — toque para tentar de novo';
-  }
-});
+// Vídeo do tour: aguardando link do YouTube (poster estático no HTML).

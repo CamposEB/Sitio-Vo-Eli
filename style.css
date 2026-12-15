@@ -275,7 +275,12 @@ footer p+p{margin-top:.35rem}
 .quartos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:1080px;margin:0 auto 2.5rem;padding:0 1rem}
 .quarto-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
 .quarto-card img,.quarto-sem-foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.quarto-sem-foto{display:grid;place-items:center;background:linear-gradient(135deg,var(--forest,#12301c),#2c5a3a);color:#fff;font:800 1.1rem var(--sans)}
+.quarto-sem-foto{display:grid;place-items:center;align-content:center;gap:.35rem;background:radial-gradient(circle at 30% 20%,#3a6b4a,#12301c 70%);color:#fff;font:800 1.1rem var(--sans);text-align:center;padding:1rem}
+.quarto-sem-foto .sem-foto-icone{font-size:2.2rem;opacity:.9}
+.quarto-sem-foto small{font:600 .8rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#cfe3d2}
+.tour-poster{position:relative;margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--sombra);background:#12301c}
+.tour-poster img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.tour-poster figcaption{position:absolute;inset:auto 0 0;padding:2rem 1rem .9rem;background:linear-gradient(transparent,rgba(10,30,16,.85));color:#fff;font:700 1rem var(--sans)}
 .quarto-card>div:last-child{padding:1rem 1.1rem}
 .quarto-card span{font:800 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--terra,#b4552d)}
 .quarto-card h4{margin:.25rem 0 .5rem}
