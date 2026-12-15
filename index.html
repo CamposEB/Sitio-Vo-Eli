@@ -106,32 +106,27 @@
   <div class="hist-track" id="hist-track" tabindex="0" aria-label="Linha do tempo da história do sítio. Role para o lado para ver os marcos.">
     <article class="hist-card">
       <img src="assets/casa-frente.webp" srcset="assets/casa-frente-800.webp 800w, assets/casa-frente.webp 1280w" sizes="80vw" alt="Casa principal do sítio com varanda e jardim" width="1280" height="958" loading="lazy">
-      <span class="hist-ano">[PREENCHER]</span>
-      <h3>O começo do nosso cantinho</h3>
+            <h3>O começo do nosso cantinho</h3>
       <p>O sítio foi comprado para os avós aproveitarem os últimos anos de vida em um lugar tranquilo, cercado pela natureza e pela família.</p>
     </article>
     <article class="hist-card">
       <img src="assets/paisagem.webp" srcset="assets/paisagem-800.webp 800w, assets/paisagem.webp 1280w" sizes="80vw" alt="Paisagem verde do sítio" width="1280" height="958" loading="lazy">
-      <span class="hist-ano">[PREENCHER]</span>
-      <h3>O nome dos avós</h3>
+            <h3>O nome dos avós</h3>
       <p>Sítio Vô Eli e Vovó Niltinha: o nome é uma homenagem a eles dois, que deram identidade a este lugar.</p>
     </article>
     <article class="hist-card">
       <img src="assets/sala.webp" srcset="assets/sala-800.webp 800w, assets/sala.webp 1280w" sizes="80vw" alt="Sala aconchegante com sofás e lareira de tijolos" width="1280" height="960" loading="lazy">
-      <span class="hist-ano">[PREENCHER]</span>
-      <h3>O refúgio da família</h3>
+            <h3>O refúgio da família</h3>
       <p>Com o tempo, o sítio virou o refúgio da família: dias de piscina, churrasco e longas conversas.</p>
     </article>
     <article class="hist-card">
       <picture><source media="(max-width:860px)" srcset="assets/area-gourmet-800.webp 800w, assets/area-gourmet.webp 1024w" sizes="80vw"><img src="assets/area-gourmet-800.jpg" srcset="assets/area-gourmet-800.jpg 1080w" sizes="80vw" alt="Área gourmet coberta preparada para uma comemoração" width="1080" height="807" loading="lazy" decoding="async"></picture>
-      <span class="hist-ano">[PREENCHER]</span>
-      <h3>Casamentos e festas</h3>
+            <h3>Casamentos e festas</h3>
       <p>Aqui já aconteceram casamentos, aniversários e confraternizações que ficaram na memória de quem veio.</p>
     </article>
     <article class="hist-card">
       <picture><source media="(max-width:860px)" srcset="assets/campo-casa-800.webp 800w, assets/campo-casa.webp 1280w" sizes="80vw"><img src="assets/campo-casa-800.jpg" srcset="assets/campo-casa-800.jpg 1080w" sizes="80vw" alt="Campo gramado e casa ao fundo em dia de sol" width="1080" height="810" loading="lazy" decoding="async"></picture>
-      <span class="hist-ano">[PREENCHER]</span>
-      <h3>Hoje: nosso cantinho do céu na Terra</h3>
+            <h3>Hoje: nosso cantinho do céu na Terra</h3>
       <p>Hoje compartilhamos esse cantinho com quem chega: o sítio inteiro, só para o seu grupo.</p>
     </article>
   </div>
@@ -182,10 +177,11 @@
     <h3 id="mod-titulo"></h3>
     <p id="mod-desc"></p>
     <p class="mod-caps" id="mod-caps"></p>
-    <h4>O que está incluso</h4>
+    <h4 id="mod-inclui-titulo">O que está incluso</h4>
     <ul id="mod-inclui" class="plain"></ul>
-    <h4>Condições</h4>
+    <h4 id="mod-condicoes-titulo">Condições</h4>
     <ul id="mod-condicoes" class="plain"></ul>
+    <div id="mod-galeria" class="mod-galeria" hidden></div>
     <div id="mod-precos"></div>
     <button type="button" class="btn btn-accent btn-icon" id="mod-escolher"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Escolher datas</button>
   </form>
@@ -255,6 +251,16 @@
     </div>
   </div>
 
+  <h3 class="quartos-titulo">Os quartos, um a um</h3>
+  <div class="quartos-grid">
+    <article class="quarto-card"><img src="assets/quarto-suite.webp" alt="Suíte master da casa principal" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Suíte master</h4><ul><li>1 cama queen</li><li>Banheiro na suíte</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto 2</div><div><span>Casa principal</span><h4>Quarto 2</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Quarto 3</div><div><span>Casa principal</span><h4>Quarto 3</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><img src="assets/sala.webp" alt="Sala da casa principal com sofás" loading="lazy" width="800" height="600"><div><span>Casa principal</span><h4>Sala</h4><ul><li>5 sofá-camas</li></ul></div></article>
+    <article class="quarto-card"><img src="assets/quarto-casal.webp" alt="Suíte da casa anexo com cama de casal" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Suíte do anexo</h4><ul><li>1 cama de casal</li><li>Banheiro próprio</li></ul></div></article>
+    <article class="quarto-card"><img src="assets/quarto-duplo.webp" alt="Quarto do anexo com duas camas de casal e ar-condicionado" loading="lazy" width="800" height="600"><div><span>Casa anexo</span><h4>Quarto do anexo</h4><ul><li>2 camas de casal</li></ul></div></article>
+    <article class="quarto-card"><div class="quarto-sem-foto" aria-hidden="true">Corredor</div><div><span>Casa anexo</span><h4>Corredor</h4><ul><li>1 cama de solteiro</li><li>Sem ar-condicionado</li></ul></div></article>
+  </div>
   <div class="feats">
     <div class="feats-stats">
       <div class="feat-stat"><strong>15</strong><span>pessoas na ocupação ideal</span></div>
@@ -278,7 +284,6 @@
           <li>Não alugamos quartos avulsos — não somos pousada</li>
           <li>Acima de 15 pessoas, combine antes pelo WhatsApp</li>
           <li>Energia é à parte, conforme consumo (média de R$ 100 a R$ 300)</li>
-          <li>[PREENCHER: demais regras importantes]</li>
         </ul>
       </div>
     </div>
@@ -294,7 +299,7 @@
       <li>Wi-Fi</li>
       <li>Água, gás e limpeza inclusos</li>
     </ul>
-    <p class="estrutura-nota"><strong>Capacidade para eventos:</strong> [PREENCHER]</p>
+    <p class="estrutura-nota"><strong>Capacidade para eventos:</strong> combine pelo WhatsApp, conforme o tipo de festa.</p>
   </div>
 </section>
 

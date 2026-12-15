@@ -267,3 +267,16 @@ footer p+p{margin-top:.35rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .scene{position:relative;height:auto;min-height:68svh}
 }
+
+/* Galeria do card de modalidade + quartos individuais (15/12/2026) */
+.mod-galeria{display:flex;gap:.5rem;overflow-x:auto;padding:.4rem 0;scroll-snap-type:x mandatory}
+.mod-galeria img{flex:0 0 120px;height:90px;object-fit:cover;border-radius:12px;cursor:pointer;scroll-snap-align:start}
+.quartos-titulo{text-align:center;margin:3rem 0 1.2rem}
+.quartos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:1080px;margin:0 auto 2.5rem;padding:0 1rem}
+.quarto-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
+.quarto-card img,.quarto-sem-foto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.quarto-sem-foto{display:grid;place-items:center;background:linear-gradient(135deg,var(--forest,#12301c),#2c5a3a);color:#fff;font:800 1.1rem var(--sans)}
+.quarto-card>div:last-child{padding:1rem 1.1rem}
+.quarto-card span{font:800 .7rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--terra,#b4552d)}
+.quarto-card h4{margin:.25rem 0 .5rem}
+.quarto-card ul{margin:0;padding-left:1.1rem}

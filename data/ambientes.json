@@ -3,79 +3,214 @@
     {
       "id": "casa-principal",
       "nome": "Casa principal",
-      "x": 58, "y": 30,
-      "fotos": ["assets/casa-frente.webp", "assets/sala.webp", "assets/quarto-suite.webp"],
+      "x": 58,
+      "y": 30,
+      "fotos": [
+        "assets/casa-frente.webp",
+        "assets/sala.webp",
+        "assets/quarto-suite.webp"
+      ],
       "fotoAlt": "Casa principal com varanda e jardim",
       "video": null,
       "tour360": null,
       "descricao": "Suíte master com cama queen, dois quartos com duas camas de casal cada e sala com 5 sofá-camas. Dois banheiros, sendo um na suíte.",
-      "itens": ["Suíte master: 1 cama queen", "2 quartos com 2 camas de casal cada", "Sala: 5 sofá-camas", "2 banheiros (1 na suíte)"]
+      "itens": [
+        "Suíte master: 1 cama queen",
+        "2 quartos com 2 camas de casal cada",
+        "Sala: 5 sofá-camas",
+        "2 banheiros (1 na suíte)"
+      ]
     },
     {
       "id": "casa-anexo",
       "nome": "Casa anexo",
-      "x": 74, "y": 44,
-      "fotos": ["assets/quarto-duplo.webp", "assets/quarto-casal.webp"],
+      "x": 74,
+      "y": 44,
+      "fotos": [
+        "assets/quarto-duplo.webp",
+        "assets/quarto-casal.webp"
+      ],
       "fotoAlt": "Quartos da casa anexo com camas de casal e ar-condicionado",
       "video": null,
       "tour360": null,
       "descricao": "Suíte com cama de casal e banheiro, quarto com duas camas de casal e cama de solteiro no corredor, sem ar-condicionado.",
-      "itens": ["Suíte: 1 cama de casal + banheiro", "Quarto: 2 camas de casal", "Corredor: 1 cama de solteiro (sem ar)"]
+      "itens": [
+        "Suíte: 1 cama de casal + banheiro",
+        "Quarto: 2 camas de casal",
+        "Corredor: 1 cama de solteiro (sem ar)"
+      ]
     },
     {
       "id": "piscinas",
       "nome": "Piscinas",
-      "x": 52, "y": 52,
-      "fotos": ["assets/piscina.webp"],
+      "x": 52,
+      "y": 52,
+      "fotos": [
+        "assets/piscina.webp"
+      ],
       "fotoAlt": "Piscina com deck de pedra e cobertura de palha",
       "video": null,
       "tour360": null,
       "descricao": "Piscina adulta e piscina infantil, para o grupo inteiro aproveitar o dia.",
-      "itens": ["Piscina adulta", "Piscina infantil"]
+      "itens": [
+        "Piscina adulta",
+        "Piscina infantil"
+      ]
     },
     {
       "id": "lago",
       "nome": "Lago",
-      "x": 20, "y": 66,
-      "fotos": ["assets/lago-palapas.webp"],
+      "x": 20,
+      "y": 66,
+      "fotos": [
+        "assets/lago-palapas.webp"
+      ],
       "fotoAlt": "Lago com cascata, palapas e palmeiras ao redor",
       "video": null,
       "tour360": null,
       "descricao": "Lago natural para banho, com palapas para descansar à sombra.",
-      "itens": ["Lago natural para banho", "Palapas"]
+      "itens": [
+        "Lago natural para banho",
+        "Palapas"
+      ]
     },
     {
       "id": "churrasqueira",
       "nome": "Churrasqueira e área gourmet",
-      "x": 40, "y": 38,
-      "fotos": ["assets/churrasqueira.webp", "assets/area-gourmet-800.jpg", "assets/area-coberta-800.jpg", "assets/cozinha.jpg"],
+      "x": 40,
+      "y": 38,
+      "fotos": [
+        "assets/churrasqueira.webp",
+        "assets/area-gourmet-800.jpg",
+        "assets/area-coberta-800.jpg",
+        "assets/cozinha.jpg"
+      ],
       "fotoAlt": "Churrasqueira de tijolos e área gourmet coberta",
       "video": null,
       "tour360": null,
       "descricao": "Área coberta com churrasqueira, fogão industrial e cozinha completa para as refeições do grupo.",
-      "itens": ["Churrasqueira", "Fogão industrial", "Cozinha completa", "Mesa grande na área coberta"]
+      "itens": [
+        "Churrasqueira",
+        "Fogão industrial",
+        "Cozinha completa",
+        "Mesa grande na área coberta"
+      ]
     },
     {
       "id": "campo",
       "nome": "Campo",
-      "x": 82, "y": 72,
-      "fotos": ["assets/campo-casa-800.jpg"],
+      "x": 82,
+      "y": 72,
+      "fotos": [
+        "assets/campo-casa-800.jpg"
+      ],
       "fotoAlt": "Campo de futebol gramado com a casa ao fundo",
       "video": null,
       "tour360": null,
       "descricao": "Campo de futebol gramado para reunir todo mundo em volta da bola.",
-      "itens": ["Campo de futebol", "Espaço livre no gramado"]
+      "itens": [
+        "Campo de futebol",
+        "Espaço livre no gramado"
+      ]
     },
     {
       "id": "area-lazer",
       "nome": "Área de lazer e sinuca",
-      "x": 34, "y": 26,
-      "fotos": ["assets/sinuca.webp"],
+      "x": 34,
+      "y": 26,
+      "fotos": [
+        "assets/sinuca.webp"
+      ],
       "fotoAlt": "Mesa de sinuca na área coberta",
       "video": null,
       "tour360": null,
       "descricao": "Mesa de sinuca na área coberta e dois banheiros externos de apoio.",
-      "itens": ["Mesa de sinuca", "2 banheiros externos de apoio"]
+      "itens": [
+        "Mesa de sinuca",
+        "2 banheiros externos de apoio"
+      ]
+    }
+  ],
+  "quartos": [
+    {
+      "id": "suite-master",
+      "nome": "Suíte master",
+      "casa": "Casa principal",
+      "foto": "assets/quarto-suite.webp",
+      "fotoAlt": "Suíte master da casa principal",
+      "capacidade": null,
+      "itens": [
+        "1 cama queen",
+        "Banheiro na suíte"
+      ]
+    },
+    {
+      "id": "quarto-2",
+      "nome": "Quarto 2",
+      "casa": "Casa principal",
+      "foto": null,
+      "fotoAlt": "",
+      "capacidade": null,
+      "itens": [
+        "2 camas de casal"
+      ]
+    },
+    {
+      "id": "quarto-3",
+      "nome": "Quarto 3",
+      "casa": "Casa principal",
+      "foto": null,
+      "fotoAlt": "",
+      "capacidade": null,
+      "itens": [
+        "2 camas de casal"
+      ]
+    },
+    {
+      "id": "sala-sofa-camas",
+      "nome": "Sala",
+      "casa": "Casa principal",
+      "foto": "assets/sala.webp",
+      "fotoAlt": "Sala da casa principal com sofás",
+      "capacidade": null,
+      "itens": [
+        "5 sofá-camas"
+      ]
+    },
+    {
+      "id": "suite-anexo",
+      "nome": "Suíte do anexo",
+      "casa": "Casa anexo",
+      "foto": "assets/quarto-casal.webp",
+      "fotoAlt": "Suíte da casa anexo com cama de casal",
+      "capacidade": null,
+      "itens": [
+        "1 cama de casal",
+        "Banheiro próprio"
+      ]
+    },
+    {
+      "id": "quarto-anexo",
+      "nome": "Quarto do anexo",
+      "casa": "Casa anexo",
+      "foto": "assets/quarto-duplo.webp",
+      "fotoAlt": "Quarto do anexo com duas camas de casal e ar-condicionado",
+      "capacidade": null,
+      "itens": [
+        "2 camas de casal"
+      ]
+    },
+    {
+      "id": "corredor",
+      "nome": "Corredor",
+      "casa": "Casa anexo",
+      "foto": null,
+      "fotoAlt": "",
+      "capacidade": null,
+      "itens": [
+        "1 cama de solteiro",
+        "Sem ar-condicionado"
+      ]
     }
   ]
 }

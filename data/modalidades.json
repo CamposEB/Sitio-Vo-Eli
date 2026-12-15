@@ -7,11 +7,30 @@
       "capacidadeIdeal": 15,
       "capacidadeMaxima": 30,
       "descricao": "O pacote clássico do sítio: sexta a domingo, com o sítio inteiro só para o seu grupo.",
-      "inclui": ["Sítio completo de uso exclusivo", "Água, gás e limpeza", "Wi-Fi", "Piscinas, lago, churrasqueira, campo e sinuca"],
-      "condicoes": ["Entrada na sexta-feira a partir das 8h", "Saída no domingo até as 18h", "Horários flexíveis, conforme disponibilidade", "Energia à parte, conforme consumo (média de R$ 100 a R$ 300)", "[PREENCHER: demais condições do pacote]"],
+      "inclui": [
+        "Sítio completo de uso exclusivo",
+        "Água, gás e limpeza",
+        "Wi-Fi",
+        "Piscinas, lago, churrasqueira, campo e sinuca"
+      ],
+      "condicoes": [
+        "Entrada na sexta-feira a partir das 8h",
+        "Saída no domingo até as 18h",
+        "Horários flexíveis, conforme disponibilidade",
+        "Energia à parte, conforme consumo (média de R$ 100 a R$ 300)"
+      ],
       "foto": "assets/casa-frente.webp",
       "fotoAlt": "Casa principal com varanda e jardim",
-      "regras": { "minNoites": 2, "entradaDias": [5], "saidaDias": [0], "aviso": "Pacote de sexta a domingo" }
+      "regras": {
+        "minNoites": 2,
+        "entradaDias": [
+          5
+        ],
+        "saidaDias": [
+          0
+        ],
+        "aviso": "Pacote de sexta a domingo"
+      }
     },
     {
       "id": "day-use",
@@ -19,12 +38,17 @@
       "nomeCurto": "Day use",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Um dia inteiro no sítio, sem pernoitar. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso no day use]"],
-      "condicoes": ["[PREENCHER: horários, valores e condições do day use]"],
+      "descricao": "Um dia inteiro no sítio, sem pernoitar.",
+      "inclui": [],
+      "condicoes": [],
       "foto": "assets/piscina.webp",
       "fotoAlt": "Piscina com deck de pedra e cobertura de palha",
-      "regras": { "minNoites": 0, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "regras": {
+        "minNoites": 0,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      }
     },
     {
       "id": "casamentos",
@@ -32,12 +56,31 @@
       "nomeCurto": "Casamentos",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Celebrar cercado pela natureza, com o sítio inteiro para os noivos e convidados. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso para casamentos]"],
-      "condicoes": ["[PREENCHER: capacidade para eventos, horários e condições]"],
-      "foto": "assets/lago-palapas.webp",
-      "fotoAlt": "Lago com cascata, palapas e palmeiras ao redor",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "descricao": "Celebrar cercado pela natureza, com o sítio inteiro para os noivos e convidados: cerimônia no gramado, mesa do bolo sob a palmeira e lounge ao ar livre.",
+      "inclui": [],
+      "condicoes": [],
+      "foto": "assets/casamento-cerimonia.webp",
+      "fotoAlt": "Cerimônia de casamento no gramado com arco e flores",
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      },
+      "galeria": [
+        "assets/casamento-cerimonia.webp",
+        "assets/casamento-mesa-bolo.webp",
+        "assets/casamento-mesa-bolo-ampla.webp",
+        "assets/casamento-mesa-lago.webp",
+        "assets/casamento-lounge.webp",
+        "assets/casamento-lounge-lago.webp",
+        "assets/casamento-mesa-posta.webp",
+        "assets/casamento-entrada.webp",
+        "assets/casamento-detalhe-flores.webp",
+        "assets/casamento-arco-detalhe.webp",
+        "assets/casamento-luminarias.webp",
+        "assets/casamento-lounge-vertical.webp"
+      ]
     },
     {
       "id": "aniversarios",
@@ -45,12 +88,23 @@
       "nomeCurto": "Aniversários",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Comemorar com piscina, churrasco e campo, do jeito da família. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso para aniversários]"],
-      "condicoes": ["[PREENCHER: capacidade, horários e condições]"],
-      "foto": "assets/churrasqueira.webp",
-      "fotoAlt": "Churrasqueira de tijolos com panelas de barro",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "descricao": "Comemorar com piscina, churrasco e campo, do jeito da família — do aniversário de 1 ano à festa com todo mundo junto.",
+      "inclui": [],
+      "condicoes": [],
+      "foto": "assets/aniversario-mesa-bolo.webp",
+      "fotoAlt": "Mesa do bolo de aniversário de 1 ano tema leãozinho",
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      },
+      "galeria": [
+        "assets/aniversario-mesa-bolo.webp",
+        "assets/aniversario-gramado.webp",
+        "assets/aniversario-familia.webp",
+        "assets/aniversario-detalhe.webp"
+      ]
     },
     {
       "id": "confraternizacoes",
@@ -58,12 +112,17 @@
       "nomeCurto": "Confraternizações",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Reunir amigos e família em volta da mesa grande e da churrasqueira. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso para confraternizações]"],
-      "condicoes": ["[PREENCHER: capacidade, horários e condições]"],
+      "descricao": "Reunir amigos e família em volta da mesa grande e da churrasqueira.",
+      "inclui": [],
+      "condicoes": [],
       "foto": "assets/area-gourmet-800.jpg",
       "fotoAlt": "Área gourmet coberta com mesa grande",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      }
     },
     {
       "id": "corporativos",
@@ -71,12 +130,17 @@
       "nomeCurto": "Evento corporativo",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Um encontro de equipe fora da cidade, com espaço para todo mundo. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso para eventos corporativos]"],
-      "condicoes": ["[PREENCHER: capacidade, horários e condições]"],
+      "descricao": "Um encontro de equipe fora da cidade, com espaço para todo mundo.",
+      "inclui": [],
+      "condicoes": [],
       "foto": "assets/sala.webp",
       "fotoAlt": "Sala ampla com sofás",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      }
     },
     {
       "id": "feriados",
@@ -85,11 +149,22 @@
       "capacidadeIdeal": 15,
       "capacidadeMaxima": 30,
       "descricao": "Aproveite feriados prolongados e datas especiais com o sítio inteiro para o grupo.",
-      "inclui": ["Sítio completo de uso exclusivo", "Água, gás e limpeza", "Wi-Fi"],
-      "condicoes": ["[PREENCHER: condições e valores para feriados]", "Energia à parte, conforme consumo (média de R$ 100 a R$ 300)"],
+      "inclui": [
+        "Sítio completo de uso exclusivo",
+        "Água, gás e limpeza",
+        "Wi-Fi"
+      ],
+      "condicoes": [
+        "Energia à parte, conforme consumo (média de R$ 100 a R$ 300)"
+      ],
       "foto": "assets/campo-casa-800.jpg",
       "fotoAlt": "Campo de futebol e casa ao fundo",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      }
     },
     {
       "id": "descanso",
@@ -97,12 +172,17 @@
       "nomeCurto": "Descanso",
       "capacidadeIdeal": null,
       "capacidadeMaxima": null,
-      "descricao": "Dias tranquilos entre o lago, o campo e a sombra das palapas. [PREENCHER: texto da experiência]",
-      "inclui": ["[PREENCHER: o que está incluso para hospedagens de descanso]"],
-      "condicoes": ["[PREENCHER: diárias mínimas, horários e condições]"],
+      "descricao": "Dias tranquilos entre o lago, o campo e a sombra das palapas.",
+      "inclui": [],
+      "condicoes": [],
       "foto": "assets/paisagem.webp",
       "fotoAlt": "Paisagem verde do sítio",
-      "regras": { "minNoites": null, "entradaDias": null, "saidaDias": null, "aviso": null }
+      "regras": {
+        "minNoites": null,
+        "entradaDias": null,
+        "saidaDias": null,
+        "aviso": null
+      }
     }
   ]
 }

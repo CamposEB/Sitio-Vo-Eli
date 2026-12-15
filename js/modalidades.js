@@ -16,12 +16,15 @@ function capacidadeTexto(m) {
       ? `Capacidade: até ${m.capacidadeMaxima} pessoas`
       : `Capacidade ideal: ${m.capacidadeIdeal} · comporta até ${m.capacidadeMaxima} pessoas`;
   }
-  return 'Capacidade: [PREENCHER] — combine pelo WhatsApp';
+  return 'Capacidade do evento: combine pelo WhatsApp';
 }
 
+const semPreencher=(v)=>(v||[]).filter((x)=>!/PREENCHER/.test(x));
 function listaDe(valores) {
-  return (valores || []).map((v) => `<li>${v}</li>`).join('');
+  return semPreencher(valores).map((v) => `<li>${v}</li>`).join('');
 }
+let fotosEventos=null;
+async function resolverFoto(src){ if(!src||!src.includes('casamento-')&&!src.includes('aniversario-')) return src; if(!fotosEventos){ try{ fotosEventos=(await import('./fotos-eventos.js')).FOTOS_EVENTOS; }catch{ fotosEventos={}; } } return fotosEventos[src]||src; }
 
 // Celular usa o WebP leve; desktop usa o JPG de alta qualidade.
 function paraWebp(src) {
@@ -36,6 +39,11 @@ function fotoResposta(m) {
   return `<img src="${m.foto || ''}" alt="${alt}" loading="lazy" width="800" height="1000" decoding="async">`;
 }
 
+async function renderGaleria(m){
+  const box=document.getElementById('mod-galeria'); if(!box) return;
+  const gal=m.galeria||[]; box.innerHTML=''; box.hidden=!gal.length; if(!gal.length) return;
+  for(const src of gal){ const u=await resolverFoto(src); const im=document.createElement('img'); im.src=u; im.alt=m.nome+' no sítio'; im.loading='lazy'; im.addEventListener('click',()=>{document.getElementById('mod-foto').src=u;}); box.appendChild(im); }
+}
 async function renderPrecos(m) {
   const box = document.getElementById('mod-precos');
   if (!box) return;
@@ -55,12 +63,17 @@ function abrirDetalhe(m) {
   escolhida = m;
   const foto = document.getElementById('mod-foto');
   foto.src = ehMobile() ? paraWebp(m.foto || '') : (m.foto || '');
+  resolverFoto(m.foto).then((u)=>{ if(u) foto.src=u; });
+  renderGaleria(m);
   foto.alt = m.fotoAlt || m.nome;
   document.getElementById('mod-titulo').textContent = m.nome;
   document.getElementById('mod-desc').textContent = m.descricao || '';
   document.getElementById('mod-caps').textContent = capacidadeTexto(m);
-  document.getElementById('mod-inclui').innerHTML = listaDe(m.inclui);
-  document.getElementById('mod-condicoes').innerHTML = listaDe(m.condicoes);
+  const inc=semPreencher(m.inclui), con=semPreencher(m.condicoes);
+  document.getElementById('mod-inclui').innerHTML = listaDe(inc);
+  document.getElementById('mod-condicoes').innerHTML = listaDe(con);
+  document.getElementById('mod-inclui-titulo').hidden=!inc.length;
+  document.getElementById('mod-condicoes-titulo').hidden=!con.length;
   renderPrecos(m);
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', '');
@@ -93,10 +106,11 @@ function iniciar() {
         <span class="exp-txt">
           <span>${m.nomeCurto || 'Experiência'}</span>
           <h3>${m.nome}</h3>
-          <p>${m.descricao || ''}</p>
+          <p>${(m.descricao||'').replace(/\s*\[PREENCHER[^\]]*\]/g,'')}</p>
           <span class="exp-veja">Ver detalhes e escolher datas →</span>
         </span>`;
       card.addEventListener('click', () => abrirDetalhe(m));
+      resolverFoto(m.foto).then((u)=>{ const im=card.querySelector('img'); if(im&&u) im.src=u; });
       track.appendChild(card);
     });
     if (!modalidades.length) track.innerHTML = '<p class="exp-carregando">Nenhuma experiência cadastrada no momento.</p>';
